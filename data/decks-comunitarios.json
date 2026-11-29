@@ -575,5 +575,621 @@
       }
     ],
     "atualizado_em": "2026-11-29"
+  },
+  {
+    "id": "wailord-hydro-pump",
+    "nome": "Wailord Hydro Pump",
+    "tipo_pokemon": "Água",
+    "autor": "kaio-macedo",
+    "resumo": "Com 240 PS, Wailord é o grande protagonista deste deck, capaz de causar quantidades absurdas de dano quando recebe energias suficientes.\n\nSeu principal diferencial está no ataque Jato d'Água, que causa 10 pontos de dano mais 50 para cada Energia de Água ligada a ele. Com quatro energias, já são 210 de dano! Com seis, chega a impressionantes 310. Para alcançar esse potencial, o deck conta com Baxcalibur e sua habilidade Superfrio, que permite ligar quantas Energias de Água Básicas desejar da mão aos seus Pokémon durante o turno.\n\nFrosmoth também atua como acelerador, permitindo ligar Energias de Água aos Pokémon no Banco. Já Octillery e Inteleon formam motores de compra e busca: Octillery compra cartas até completar cinco na mão, enquanto Inteleon permite buscar cartas de Treinador ao evoluir. Basculin de Hisui também ajuda na preparação, buscando Pokémon Básicos para montar suas linhas evolutivas.\n\nAlém de Wailord, o deck possui outras opções ofensivas. Kyogre consegue causar 180 de dano a qualquer Pokémon adversário, inclusive no Banco, devolvendo três energias ligadas a ele para sua mão. Basculegion de Hisui oferece uma alternativa de ataque após a perda de um Pokémon, enquanto Cryogonal pode dificultar o uso de cartas de Item pelo adversário.\n\nA estratégia consiste em montar Baxcalibur o quanto antes, acumular Energias de Água e preparar Wailord para atacar repetidamente. Cartas como Recuperação de Energia e Recuperação Superior de Energia ajudam a manter o abastecimento, enquanto Mares Agitados oferece uma forma de recuperar PS dos Pokémon de Água em campo.\n\nMUITO CUIDADO: Apesar dos 240 PS de Wailord, seu custo de ataque exige quatro energias e sua retirada custa quatro energias incolores. Além disso, perder Baxcalibur pode comprometer seriamente a aceleração. Proteja suas linhas evolutivas e administre bem as energias, pois elas são o combustível de toda a estratégia.",
+    "cartas": [
+      {
+        "qtd": 1,
+        "nome": "Frigibax",
+        "colecao": "PAF",
+        "numero": "17",
+        "categoria": "Pokémon",
+        "id": "sv04.5-017",
+        "img": "https://assets.tcgdex.net/en/sv/sv04.5/017/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arctibax",
+        "colecao": "PAL",
+        "numero": "59",
+        "categoria": "Pokémon",
+        "id": "sv02-059",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/059/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Frigibax"
+      },
+      {
+        "qtd": 1,
+        "nome": "Baxcalibur",
+        "colecao": "PAL",
+        "numero": "60",
+        "categoria": "Pokémon",
+        "id": "sv02-060",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/060/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Arctibax"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hisuian Basculin",
+        "colecao": "ASR",
+        "numero": "43",
+        "categoria": "Pokémon",
+        "id": "swsh10-043",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/043/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hisuian Basculegion",
+        "colecao": "ASR",
+        "numero": "44",
+        "categoria": "Pokémon",
+        "id": "swsh10-044",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/044/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Hisuian Basculin"
+      },
+      {
+        "qtd": 1,
+        "nome": "Remoraid",
+        "colecao": "CRI",
+        "numero": "16",
+        "categoria": "Pokémon",
+        "id": "me04-016",
+        "img": "https://assets.tcgdex.net/en/me/me04/016/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Octillery",
+        "colecao": "BKT",
+        "numero": "33",
+        "categoria": "Pokémon",
+        "id": "xy8-33",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/33/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Remoraid"
+      },
+      {
+        "qtd": 1,
+        "nome": "Snom",
+        "colecao": "TEF",
+        "numero": "45",
+        "categoria": "Pokémon",
+        "id": "sv05-045",
+        "img": "https://assets.tcgdex.net/en/sv/sv05/045/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Frosmoth",
+        "colecao": "SSH",
+        "numero": "64",
+        "categoria": "Pokémon",
+        "id": "swsh1-64",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/64/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Snom"
+      },
+      {
+        "qtd": 1,
+        "nome": "Sobble",
+        "colecao": "SSH",
+        "numero": "55",
+        "categoria": "Pokémon",
+        "id": "swsh1-55",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/55/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Drizzile",
+        "colecao": "SSH",
+        "numero": "56",
+        "categoria": "Pokémon",
+        "id": "swsh1-56",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/56/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Sobble"
+      },
+      {
+        "qtd": 1,
+        "nome": "Inteleon",
+        "colecao": "SSH",
+        "numero": "58",
+        "categoria": "Pokémon",
+        "id": "swsh1-58",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/58/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Drizzile"
+      },
+      {
+        "qtd": 1,
+        "nome": "Wailmer",
+        "colecao": "PBL",
+        "numero": "15",
+        "categoria": "Pokémon",
+        "id": "me05-015",
+        "img": "https://assets.tcgdex.net/en/me/me05/015/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Wailord",
+        "colecao": "JTG",
+        "numero": "41",
+        "categoria": "Pokémon",
+        "id": "sv09-041",
+        "img": "https://assets.tcgdex.net/en/sv/sv09/041/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Wailmer"
+      },
+      {
+        "qtd": 1,
+        "nome": "Cryogonal",
+        "colecao": "UNM",
+        "numero": "46",
+        "categoria": "Pokémon",
+        "id": "sm11-46",
+        "img": "https://assets.tcgdex.net/en/sm/sm11/46/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Kyogre",
+        "colecao": "CRZ",
+        "numero": "36",
+        "categoria": "Pokémon",
+        "id": "swsh12.5-036",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/036/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Wishiwashi",
+        "colecao": "CEC",
+        "numero": "62",
+        "categoria": "Pokémon",
+        "id": "sm12-62",
+        "img": "https://assets.tcgdex.net/en/sm/sm12/62/low.webp",
+        "tipos": [
+          "Water"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arezu",
+        "colecao": "LOR",
+        "numero": "153",
+        "categoria": "Treinador",
+        "id": "swsh11-153",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh11/153/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arven",
+        "colecao": "OBF",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv03-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv03/186/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Ball Guy",
+        "colecao": "SHF",
+        "numero": "57",
+        "categoria": "Treinador",
+        "id": "swsh4.5-57",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh4.5/57/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Gladion",
+        "colecao": "CIN",
+        "numero": "95",
+        "categoria": "Treinador",
+        "id": "sm4-95",
+        "img": "https://assets.tcgdex.net/en/sm/sm4/95/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma",
+        "colecao": "BUS",
+        "numero": "115",
+        "categoria": "Treinador",
+        "id": "sm3-115",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/115/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hex Maniac",
+        "colecao": "AOR",
+        "numero": "75",
+        "categoria": "Treinador",
+        "id": "xy7-75",
+        "img": "https://assets.tcgdex.net/en/xy/xy7/75/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Iono",
+        "colecao": "PAL",
+        "numero": "185",
+        "categoria": "Treinador",
+        "id": "sv02-185",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/185/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Irida",
+        "colecao": "ASR",
+        "numero": "147",
+        "categoria": "Treinador",
+        "id": "swsh10-147",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/147/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lillie's Determination",
+        "colecao": "MEG",
+        "numero": "119",
+        "categoria": "Treinador",
+        "id": "me01-119",
+        "img": "https://assets.tcgdex.net/en/me/me01/119/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Marnie",
+        "colecao": "SSH",
+        "numero": "169",
+        "categoria": "Treinador",
+        "id": "swsh1-169",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/169/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Nessa",
+        "colecao": "VIV",
+        "numero": "157",
+        "categoria": "Treinador",
+        "id": "swsh4-157",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh4/157/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Teammates",
+        "colecao": "PRC",
+        "numero": "141",
+        "categoria": "Treinador",
+        "id": "xy5-141",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/141/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Buddy-Buddy Poffin",
+        "colecao": "TEF",
+        "numero": "144",
+        "categoria": "Treinador",
+        "id": "sv05-144",
+        "img": "https://assets.tcgdex.net/en/sv/sv05/144/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Capacious Bucket",
+        "colecao": "RCL",
+        "numero": "156",
+        "categoria": "Treinador",
+        "id": "swsh2-156",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/156/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Dive Ball",
+        "colecao": "PRC",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "xy5-125",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Earthen Vessel",
+        "colecao": "PAR",
+        "numero": "163",
+        "categoria": "Treinador",
+        "id": "sv04-163",
+        "img": "https://assets.tcgdex.net/en/sv/sv04/163/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Energy Retrieval",
+        "colecao": "SVI",
+        "numero": "171",
+        "categoria": "Treinador",
+        "id": "sv01-171",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/171/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Evolution Incense",
+        "colecao": "SSH",
+        "numero": "163",
+        "categoria": "Treinador",
+        "id": "swsh1-163",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/163/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Great Haul Net",
+        "colecao": "CRI",
+        "numero": "78",
+        "categoria": "Treinador",
+        "id": "me04-078",
+        "img": "https://assets.tcgdex.net/en/me/me04/078/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hisuian Heavy Ball",
+        "colecao": "ASR",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "swsh10-146",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Level Ball",
+        "colecao": "BST",
+        "numero": "129",
+        "categoria": "Treinador",
+        "id": "swsh5-129",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/129/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Nest Ball",
+        "colecao": "SVI",
+        "numero": "181",
+        "categoria": "Treinador",
+        "id": "sv01-181",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/181/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Poké Pad",
+        "colecao": "POR",
+        "numero": "81",
+        "categoria": "Treinador",
+        "id": "me03-081",
+        "img": "https://assets.tcgdex.net/en/me/me03/081/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Professor's Letter",
+        "colecao": "BKT",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "xy8-146",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Quick Ball",
+        "colecao": "FST",
+        "numero": "237",
+        "categoria": "Treinador",
+        "id": "swsh8-237",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh8/237/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rare Candy",
+        "colecao": "MEG",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "me01-125",
+        "img": "https://assets.tcgdex.net/en/me/me01/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rescue Stretcher",
+        "colecao": "GRI",
+        "numero": "130",
+        "categoria": "Treinador",
+        "id": "sm2-130",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/130/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Superior Energy Retrieval",
+        "colecao": "PAL",
+        "numero": "189",
+        "categoria": "Treinador",
+        "id": "sv02-189",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/189/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Town Map",
+        "colecao": "BKT",
+        "numero": "150",
+        "categoria": "Treinador",
+        "id": "xy8-150",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/150/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Ultra Ball",
+        "colecao": "MEG",
+        "numero": "131",
+        "categoria": "Treinador",
+        "id": "me01-131",
+        "img": "https://assets.tcgdex.net/en/me/me01/131/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Float Stone",
+        "colecao": "BKT",
+        "numero": "137",
+        "categoria": "Treinador",
+        "id": "xy8-137",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/137/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Muscle Band",
+        "colecao": "XY",
+        "numero": "121",
+        "categoria": "Treinador",
+        "id": "xy1-121",
+        "img": "https://assets.tcgdex.net/en/xy/xy1/121/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Brooklet Hill",
+        "colecao": "GRI",
+        "numero": "120",
+        "categoria": "Treinador",
+        "id": "sm2-120",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/120/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Parallel City",
+        "colecao": "BKT",
+        "numero": "145",
+        "categoria": "Treinador",
+        "id": "xy8-145",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/145/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rough Seas",
+        "colecao": "PRC",
+        "numero": "137",
+        "categoria": "Treinador",
+        "id": "xy5-137",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/137/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 6,
+        "nome": "Basic Water Energy",
+        "colecao": "MEE",
+        "numero": "11",
+        "categoria": "Energia",
+        "id": "mee-011",
+        "basica": true
+      },
+      {
+        "qtd": 1,
+        "nome": "Reversal Energy",
+        "colecao": "PAL",
+        "numero": "192",
+        "categoria": "Energia",
+        "id": "sv02-192",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/192/low.webp"
+      },
+      {
+        "qtd": 1,
+        "nome": "Splash Energy",
+        "colecao": "BKP",
+        "numero": "113",
+        "categoria": "Energia",
+        "id": "xy9-113",
+        "img": "https://assets.tcgdex.net/en/xy/xy9/113/low.webp"
+      }
+    ],
+    "atualizado_em": "2026-11-29"
   }
 ]
