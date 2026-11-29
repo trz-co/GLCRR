@@ -9,12 +9,14 @@ Site estático (HTML, CSS e JS puros) publicado no GitHub Pages. É uma página 
 | Âncora | Conteúdo | Dados usados |
 |---|---|---|
 | `#inicio` | Logo, texto principal, menu de botões, botões do Instagram e do YouTube e patrocinadores | `config.json`, `patrocinadores.json` |
-| `#calendario` | Próximos eventos e eventos realizados | `eventos.json` |
+| `#calendario` | Próximos eventos (com o botão "Inscreva-se") | `eventos.json` |
+| `#calendario/realizados` | Eventos realizados, com os resultados | `eventos.json`, `resultados.json` |
 | `#ranking` | Pontuação (vitória 3, empate 1, derrota 0) por jogador e tipo do deck, com filtros de período e tipo de evento (`rankingPontos`) | `resultados.json`, `eventos.json`, `jogadores.json`, `config.json` |
 | `#ranking/titulos` | 1º lugares por jogador, com os mesmos filtros (`titulosPorJogador`) | `resultados.json`, `eventos.json`, `jogadores.json`, `config.json` |
 | `#decks` | Nesta ordem: melhores colocações (Top 3 de todos os eventos, com a decklist), estatísticas por tipo do deck (uso, % do total, jogadores, V-D-E, % de vitórias, Top 3, 1º lugar) e cartas mais usadas, com filtro de período (tudo, 3, 6 e 12 meses, ano) e de tipo | `resultados.json`, `decklists.json`, `eventos.json`, `jogadores.json` |
 | `#decks/comunitarios` | Decks comunitários: listas montadas pela comunidade, fora dos torneios, com filtro de tipo; cada deck abre no pop-up com as cartas e o texto "Como jogar" | `decks-comunitarios.json`, `jogadores.json` |
-| `#regras` | Formato: resumo das regras oficiais do GLC, link para gymleaderchallenge.com e banlist | `banlist.json` |
+| `#regras` | Formato: resumo das regras oficiais do GLC e link para gymleaderchallenge.com | — |
+| `#regras/banlist` | Banlist | `banlist.json` |
 | `#regras/temporada` | Temporada 2027: pontos por partida e premiações anuais (texto fixo em `PAGES.regras()`) | — |
 | `#jogadores` | Cartões dos jogadores com totais | `jogadores.json`, `resultados.json` |
 | `#jogadores/<id>` | Perfil: totais, histórico de eventos, colocação, V-D-E e decklist do Top 3 | `jogadores.json`, `resultados.json`, `decklists.json`, `eventos.json` |
@@ -36,7 +38,7 @@ No topo da aba Decks, dois botões: "Top 3" (`#decks`, o conteúdo descrito acim
 
 ## Botões do topo (sub-abas)
 
-As abas Ranking, Decks e Regras têm dois botões no topo, gerados por `abasSecao(secao, ativa)` em `main.js` a partir de `SUBABAS` (sub-rota, ícone de `ICONES`, rótulo e título da página): Ranking → "Pontuação" e "1º lugares"; Decks → "Top 3" e "Comunitários"; Regras → "Formato" e "Temporada". São links de rota (o endereço pode ser compartilhado e a troca tem o slide); o menu do cabeçalho continua com 6 itens. Estilo: `.sub-abas`/`.sub-aba` (o ativo em ouro, com `aria-current="page"`). Para outra aba ganhar botões, basta uma entrada em `SUBABAS` e tratar a sub-rota na função da página.
+As abas Calendário, Ranking, Decks e Regras têm botões no topo, gerados por `abasSecao(secao, ativa)` em `main.js` a partir de `SUBABAS` (sub-rota, ícone de `ICONES`, rótulo e título da página): Calendário → "Próximos" e "Realizados"; Ranking → "Pontuação" e "1º lugares"; Decks → "Top 3" e "Comunitários"; Regras → "Formato", "Banlist" e "Temporada". São links de rota (o endereço pode ser compartilhado e a troca tem o slide); o menu do cabeçalho continua com 6 itens. Estilo: `.sub-abas`/`.sub-aba` (o ativo em ouro, com `aria-current="page"`; com 3 botões a barra fica mais larga e mais justa). Uma coluna por botão (`grid-auto-flow:column`). Para outra aba ganhar botões, basta uma entrada em `SUBABAS` e tratar a sub-rota na função da página.
 
 - Dados em `data/decks-comunitarios.json`: lista de `{ id, nome, tipo_pokemon, autor (id de jogador, opcional), resumo (texto "Como jogar", opcional), cartas (mesmo formato da lista montada da decklist), atualizado_em }`. Carregado com os demais JSON: se faltar ou tiver erro de sintaxe, o site inteiro não carrega.
 - `decksComunitarios()` e `deckComunitarioPorId()` em `data.js`: só entram decks com `id` no formato `DECK_COMUNITARIO_ID` (igual ao do painel, em `admin/regras-decks.js`; o teste `site-dados.test.js` confere), nome e pelo menos uma carta. Ordem: tipo do deck e nome.

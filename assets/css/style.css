@@ -253,7 +253,9 @@ body.modal-aberto{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.chip-filtro{transition:none}}
 .decks li{background:var(--surface)}
 /* Botões do topo da aba Decks: Top 3 / Comunitários (links de rota, a ativa em ouro como no menu) */
-.sub-abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--chip);width:min(440px,100%)}
+.sub-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:5px;border-radius:16px;background:var(--chip);width:min(440px,100%)}
+.sub-abas:has(> :nth-child(3)){width:min(560px,100%);gap:4px}
+.sub-abas:has(> :nth-child(3)) .sub-aba{padding:6px 8px;gap:6px}
 .sub-aba{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;
   color:var(--fg);text-decoration:none;font:800 .95rem/1.1 var(--f-body);transition:background .2s,color .2s,box-shadow .2s}
 .sub-aba svg{width:20px;height:20px;flex:none}
