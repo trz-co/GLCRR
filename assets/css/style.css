@@ -253,13 +253,15 @@ body.modal-aberto{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.chip-filtro{transition:none}}
 .decks li{background:var(--surface)}
 /* Botões do topo da aba Decks: Top 3 / Comunitários (links de rota, a ativa em ouro como no menu) */
-.decks-abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--chip);width:min(440px,100%)}
-.decks-aba{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;
+.sub-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:5px;border-radius:16px;background:var(--chip);width:min(440px,100%)}
+.sub-abas:has(> :nth-child(3)){width:min(560px,100%);gap:4px}
+.sub-abas:has(> :nth-child(3)) .sub-aba{padding:6px 8px;gap:6px}
+.sub-aba{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;
   color:var(--fg);text-decoration:none;font:800 .95rem/1.1 var(--f-body);transition:background .2s,color .2s,box-shadow .2s}
-.decks-aba svg{width:20px;height:20px;flex:none}
-.decks-aba:hover{background:var(--surface)}
-.decks-aba[aria-current="page"]{background:var(--ouro);color:#111;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-@media (prefers-reduced-motion:reduce){.decks-aba{transition:none}}
+.sub-aba svg{width:20px;height:20px;flex:none}
+.sub-aba:hover{background:var(--surface)}
+.sub-aba[aria-current="page"]{background:var(--ouro);color:#111;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){.sub-aba{transition:none}}
 .page h1 small{font-size:.55em;font-weight:600;color:var(--muted)}
 /* Decks comunitários: ícone do tipo no lugar da posição e o texto "Como jogar" no pop-up */
 .cm-ic img{width:28px;height:28px;border-radius:6px}

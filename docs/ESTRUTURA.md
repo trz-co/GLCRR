@@ -9,11 +9,15 @@ Site estático (HTML, CSS e JS puros) publicado no GitHub Pages. É uma página 
 | Âncora | Conteúdo | Dados usados |
 |---|---|---|
 | `#inicio` | Logo, texto principal, menu de botões, botões do Instagram e do YouTube e patrocinadores | `config.json`, `patrocinadores.json` |
-| `#calendario` | Próximos eventos e eventos realizados | `eventos.json` |
-| `#ranking` | Pontuação (vitória 3, empate 1, derrota 0) por jogador e tipo do deck e 1º lugares por jogador, com filtros de período e tipo de evento (`rankingPontos`, `titulosPorJogador`) | `resultados.json`, `eventos.json`, `jogadores.json`, `config.json` |
+| `#calendario` | Próximos eventos (com o botão "Inscreva-se") | `eventos.json` |
+| `#calendario/realizados` | Eventos realizados, com os resultados | `eventos.json`, `resultados.json` |
+| `#ranking` | Pontuação (vitória 3, empate 1, derrota 0) por jogador e tipo do deck, com filtros de período e tipo de evento (`rankingPontos`) | `resultados.json`, `eventos.json`, `jogadores.json`, `config.json` |
+| `#ranking/titulos` | 1º lugares por jogador, com os mesmos filtros (`titulosPorJogador`) | `resultados.json`, `eventos.json`, `jogadores.json`, `config.json` |
 | `#decks` | Nesta ordem: melhores colocações (Top 3 de todos os eventos, com a decklist), estatísticas por tipo do deck (uso, % do total, jogadores, V-D-E, % de vitórias, Top 3, 1º lugar) e cartas mais usadas, com filtro de período (tudo, 3, 6 e 12 meses, ano) e de tipo | `resultados.json`, `decklists.json`, `eventos.json`, `jogadores.json` |
 | `#decks/comunitarios` | Decks comunitários: listas montadas pela comunidade, fora dos torneios, com filtro de tipo; cada deck abre no pop-up com as cartas e o texto "Como jogar" | `decks-comunitarios.json`, `jogadores.json` |
-| `#regras` | Resumo do GLC, regras locais e banlist | `banlist.json` |
+| `#regras` | Formato: resumo das regras oficiais do GLC e link para gymleaderchallenge.com | — |
+| `#regras/banlist` | Banlist | `banlist.json` |
+| `#regras/temporada` | Temporada 2027: pontos por partida e premiações anuais (texto fixo em `PAGES.regras()`) | — |
 | `#jogadores` | Cartões dos jogadores com totais | `jogadores.json`, `resultados.json` |
 | `#jogadores/<id>` | Perfil: totais, histórico de eventos, colocação, V-D-E e decklist do Top 3 | `jogadores.json`, `resultados.json`, `decklists.json`, `eventos.json` |
 
@@ -30,7 +34,11 @@ Os filtros não mudam a rota (`aplicarFiltroDecks()` em `main.js`), para não di
 
 ## Decks comunitários
 
-No topo da aba Decks, dois botões (`abasDecks()` em `main.js`): "Top 3" (`#decks`, o conteúdo descrito acima) e "Comunitários" (`#decks/comunitarios`). São links de rota (o endereço pode ser compartilhado); o menu do cabeçalho continua com 6 itens.
+No topo da aba Decks, dois botões: "Top 3" (`#decks`, o conteúdo descrito acima) e "Comunitários" (`#decks/comunitarios`).
+
+## Botões do topo (sub-abas)
+
+As abas Calendário, Ranking, Decks e Regras têm botões no topo, gerados por `abasSecao(secao, ativa)` em `main.js` a partir de `SUBABAS` (sub-rota, ícone de `ICONES`, rótulo e título da página): Calendário → "Próximos" e "Realizados"; Ranking → "Pontuação" e "1º lugares"; Decks → "Top 3" e "Comunitários"; Regras → "Formato", "Banlist" e "Temporada". São links de rota (o endereço pode ser compartilhado e a troca tem o slide); o menu do cabeçalho continua com 6 itens. Estilo: `.sub-abas`/`.sub-aba` (o ativo em ouro, com `aria-current="page"`; com 3 botões a barra fica mais larga e mais justa). Uma coluna por botão (`grid-auto-flow:column`). Para outra aba ganhar botões, basta uma entrada em `SUBABAS` e tratar a sub-rota na função da página.
 
 - Dados em `data/decks-comunitarios.json`: lista de `{ id, nome, tipo_pokemon, autor (id de jogador, opcional), resumo (texto "Como jogar", opcional), cartas (mesmo formato da lista montada da decklist), atualizado_em }`. Carregado com os demais JSON: se faltar ou tiver erro de sintaxe, o site inteiro não carrega.
 - `decksComunitarios()` e `deckComunitarioPorId()` em `data.js`: só entram decks com `id` no formato `DECK_COMUNITARIO_ID` (igual ao do painel, em `admin/regras-decks.js`; o teste `site-dados.test.js` confere), nome e pelo menos uma carta. Ordem: tipo do deck e nome.
@@ -68,7 +76,7 @@ Desde 03/11/2026 a decklist pode ser montada no painel com a busca de cartas da 
 - O site mostra as cartas por grupo (Pokémon, Treinador, Energia) com a quantidade, a lista em texto e o botão "Copiar para o TCG Live" (`htmlCartas()` e `copiarLista()` em `main.js`; `cartasDe()`, `agruparCartas()` e `textoTcgLive()` em `data.js`).
 - As imagens das cartas não ficam no repositório: vêm direto do servidor de imagens da TCGdex (`assets.tcgdex.net`), só com endereço validado por `CARTA_IMG_VALIDA` (igual nos dois lados; o teste `site-dados.test.js` confere). Só entra o endereço que a TCGdex informa (em inglês; sem ele, o do português): ela não tem imagem de toda carta. Imagem que não carrega tenta o outro idioma uma vez, depois a reserva do pokemontcg.io (`imgReservaCarta()` em `data.js`, a mesma carta pelo id da TCGdex: sv01 → sv1, sv06.5 → sv6pt5, swsh4.5sv → swsh45sv) e, por fim, vira o nome da carta (`data-falha="carta"`); por isso `images.pokemontcg.io` continua na CSP; no painel, a carta da lista com imagem quebrada é corrigida sozinha (detalhe em inglês ou em português) e a correção vai na próxima gravação. Listas montadas antes da TCGdex (pokemontcg.io) continuam aceitas até serem abertas e salvas no painel, que as converte sozinho. Na TCGdex, as subcoleções têm letras depois do ponto (swsh4.5sv, swsh12.5gg, sv10.5b) e sigla como "SHF:SV"; o painel guarda só a sigla principal (SHF) para o TCG Live.
 - Aba Decks, "Cartas mais usadas": `estatisticasCartas()` em `data.js` e `htmlEstatCartas()` em `main.js`, com o filtro de período da aba. Conta em quantas listas montadas do Top 3 cada carta aparece (edições diferentes da mesma carta contam juntas, pelo nome; Energia Básica fica de fora) e quantas delas foram 1º lugar. Só números, sem interpretação.
-- Aba Ranking: `rankingPontos()` e `titulosPorJogador()` em `data.js` (com `colocacoesFiltradas()` e `PONTOS_RANKING`), `htmlRanking()` e `aplicarFiltroRanking()` em `main.js`. Filtros `rk-periodo` (temporada ou tudo), `rk-evento` (tipo de evento de `config.tipos_evento`) e `rk-agrupar` (pontuação por tipo de deck ou total do jogador, dentro da seção Pontuação); trocar o filtro não muda a rota.
+- Aba Ranking: `rankingPontos()` e `titulosPorJogador()` em `data.js` (com `colocacoesFiltradas()` e `PONTOS_RANKING`), `htmlRanking(tipoEvento, periodo, agrupar, aba)` e `aplicarFiltroRanking()` em `main.js`. Filtros `rk-periodo` (temporada ou tudo), `rk-evento` (tipo de evento de `config.tipos_evento`) e `rk-agrupar` (pontuação por tipo de deck ou total do jogador, só em Pontuação); trocar o filtro não muda a rota. Ao trocar de botão (Pontuação ↔ 1º lugares), os filtros voltam ao padrão.
 
 ## Histórico dos jogadores
 

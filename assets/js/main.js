@@ -16,7 +16,11 @@ const ICONES = {
   ranking: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'),
   decks: svg('<rect x="7" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/><path d="M11 8h5M11 12h5"/>'),
   regras: svg('<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>'),
-  jogadores: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/>')
+  jogadores: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/>'),
+  pontos: svg('<path d="M4 20h16"/><rect x="5" y="11" width="3.5" height="6" rx="1"/><rect x="10.25" y="6" width="3.5" height="11" rx="1"/><rect x="15.5" y="9" width="3.5" height="8" rx="1"/>'),
+  proibido: svg('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'),
+  feito: svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2.5 2.5 4.5-5"/>'),
+  medalha: svg('<path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="5.5"/><path d="M12 12.5v5"/>')
 };
 const IG_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
 const YT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>`;
@@ -145,29 +149,33 @@ const PAGES = {
     </div>`;
   },
 
-  calendario() {
+  /* Calendário, com dois botões no topo: "Próximos" (#calendario) e "Realizados" (#calendario/realizados) */
+  calendario(sub) {
     const { futuros, passados } = eventosSeparados();
-    return interna(`<div><span class="eyebrow">Agenda</span><h1>Calendário</h1></div>
-      <div class="group-title">Próximos eventos</div>
-      ${futuros.length ? `<div class="list">${futuros.map(cardEvento).join("")}</div>`
-        : vazio("Nenhum evento agendado.", "Novos eventos aparecem aqui assim que forem anunciados.")}
-      <div class="group-title past">Eventos realizados</div>
+    if (sub === "realizados") {
+      return interna(`${abasSecao("calendario", "realizados")}<div><span class="eyebrow">Agenda</span><h1>Calendário <small>Realizados</small></h1></div>
       ${passados.length ? `<div class="list">${passados.map(cardEvento).join("")}</div>`
-        : vazio("Nenhum evento realizado.", "")}`);
+        : vazio("Nenhum evento realizado.", "Os eventos aparecem aqui, com os resultados, depois que acontecem.")}`);
+    }
+    return interna(`${abasSecao("calendario", "")}<div><span class="eyebrow">Agenda</span><h1>Calendário <small>Próximos</small></h1></div>
+      ${futuros.length ? `<div class="list">${futuros.map(cardEvento).join("")}</div>`
+        : vazio("Nenhum evento agendado.", `Novos eventos aparecem aqui assim que forem anunciados. Enquanto isso, veja os <a href="#calendario/realizados">eventos realizados</a>.`)}`);
   },
 
-  /* Ranking com pontos (vitória 3, empate 1, derrota 0) e 1º lugares por jogador.
-     Filtros: tipo de evento e período (temporada ou tudo). Trocar o filtro não muda a rota (aplicarFiltroRanking). */
-  ranking() {
+  /* Ranking com pontos (vitória 3, empate 1, derrota 0) e 1º lugares por jogador, com dois botões no topo:
+     "Pontuação" (#ranking) e "1º lugares" (#ranking/titulos). Filtros: período (temporada ou tudo) e tipo de evento.
+     Trocar o filtro não muda a rota (aplicarFiltroRanking). */
+  ranking(sub) {
+    const aba = sub === "titulos" ? "titulos" : "";
     const temporada = String(DADOS.config.temporada || hojeBV().slice(0, 4));
     const chip = (grupo, valor, rotulo, ativo) => `<button type="button" class="chip-filtro" data-filtro="${grupo}" data-valor="${esc(valor)}" aria-pressed="${ativo}">${esc(rotulo)}</button>`;
     const anos = [...new Set([temporada, ...DADOS.resultados.map(r => (eventoPorId(r.evento_id) || {}).data)
       .filter(d => DATA_ISO.test(d || "")).map(d => d.slice(0, 4))])].sort().reverse();
     const tipos = (DADOS.config.tipos_evento || []).filter(t => typeof t === "string" && t);
-    return interna(`<div><span class="eyebrow">Temporada ${esc(temporada)}</span><h1>Ranking</h1></div>
+    return interna(`${abasSecao("ranking", aba)}<div><span class="eyebrow">Temporada ${esc(temporada)}</span><h1>Ranking <small>${aba ? "1º lugares" : "Pontuação"}</small></h1></div>
       <div class="filtros" role="group" aria-label="Período">${anos.map(a => chip("rk-periodo", a, `Temporada ${a}`, a === temporada)).join("")}${chip("rk-periodo", "", "Tudo", false)}</div>
       <div class="filtros" role="group" aria-label="Tipo de evento">${chip("rk-evento", "", "Todos os eventos", true)}${tipos.map(t => chip("rk-evento", t, t, false)).join("")}</div>
-      <div class="ranking-conteudo">${htmlRanking("", temporada, "")}</div>`);
+      <div class="ranking-conteudo" data-aba="${aba}">${htmlRanking("", temporada, "", aba)}</div>`);
   },
 
   /* Aba Decks, com dois botões no topo: "Top 3" (#decks) e "Comunitários" (#decks/comunitarios).
@@ -178,7 +186,7 @@ const PAGES = {
     if (sub === "comunitarios") return decksComunitariosPagina();
     const itens = decksTop3();
     if (!itens.length) {
-      return interna(`${abasDecks("")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks</h1></div>
+      return interna(`${abasSecao("decks", "")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks</h1></div>
         ${vazio("Nenhum resultado publicado ainda.", "As estatísticas e as listas do Top 3 aparecem aqui depois que os resultados de cada evento forem publicados.")}`);
     }
     const chip = (grupo, valor, rotulo, ativo) => `<button type="button" class="chip-filtro" data-filtro="${grupo}" data-valor="${esc(valor)}" aria-pressed="${ativo}">${rotulo}</button>`;
@@ -201,7 +209,7 @@ const PAGES = {
         <span class="acoes"><button type="button" class="btn ${d.reserva ? "btn-line" : "btn-ouro"} btn-sm" data-decklist="${esc(ev.id)}|${esc(c.jogador_id)}">${d.reserva ? "Em breve" : "Decklist"}</button></span>
       </li>`;
     }).join("");
-    return interna(`${abasDecks("")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks <small>Top 3</small></h1></div>
+    return interna(`${abasSecao("decks", "")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks <small>Top 3</small></h1></div>
       <div class="filtros" role="group" aria-label="Período">${periodos.map(([v, r], i) => chip("periodo", v, esc(r), i === 0)).join("")}</div>
       <section class="decks-sec" aria-labelledby="col-titulo">
         <h2 id="col-titulo">Melhores colocações</h2>
@@ -220,25 +228,11 @@ const PAGES = {
       </section>`);
   },
 
-  regras() {
-    const bl = DADOS.banlist || { cartas: [] };
-    const fonte = urlSegura(bl.fonte);
-    const banlist = (bl.cartas || []).length
-      ? `<div class="table-box" role="region" aria-label="Banlist" tabindex="0"><table>
-          <thead><tr><th>Carta</th><th>Coleção</th><th>Número</th><th>Vale para</th></tr></thead>
-          <tbody>${bl.cartas.map(c => `<tr><td>${esc(c.nome)}</td><td>${esc(c.colecao)}</td><td>${esc(c.numero)}</td><td>${c.todas_versoes ? "Todas as versões" : "Só esta carta"}</td></tr>`).join("")}</tbody>
-        </table></div>
-        <p class="lead">Atualizada em ${dataBR(bl.atualizado_em)}.${fonte ? ` Fonte: <a href="${esc(fonte)}" target="_blank" rel="noopener">${esc(fonte)}</a>` : ""}</p>`
-      : vazio("Banlist ainda não importada.", "Consulte a lista oficial em gymleaderchallenge.com enquanto ela não é publicada aqui.");
-    return interna(`<div><span class="eyebrow">Formato</span><h1>Regras do GLC</h1></div>
-      <p class="lead">A liga segue as regras oficiais do Gym Leader Challenge. As regras da liga aparecem abaixo e prevalecem em caso de conflito.</p>
-      <div class="rules">
-        <div class="rule"><span class="k">60</span><h3>Cartas no deck</h3><p>Uma cópia de cada carta, exceto Energias Básicas.</p></div>
-        <div class="rule"><span class="k">1</span><h3>Tipo de Pokémon</h3><p>Todos os Pokémon do deck compartilham o mesmo tipo.</p></div>
-        <div class="rule"><span class="k">0</span><h3>Pokémon com Regra</h3><p>Sem Pokémon ex, V, VSTAR, VMAX, GX e similares, e sem cartas ACE SPEC.</p></div>
-      </div>
-      <a class="btn btn-line" href="https://gymleaderchallenge.com" target="_blank" rel="noopener">Regras completas em gymleaderchallenge.com</a>
-      <h2>Temporada 2027</h2>
+  /* Aba Regras, com três botões no topo: "Formato" (#regras: regras oficiais), "Banlist" (#regras/banlist)
+     e "Temporada" (#regras/temporada: pontos e premiações anuais de 2027) */
+  regras(sub) {
+    if (sub === "temporada") {
+      return interna(`${abasSecao("regras", "temporada")}<div><span class="eyebrow">Ranking e premiações</span><h1>Regras <small>Temporada 2027</small></h1></div>
       <p class="lead">Em 2027, cada partida conta! Venha aos eventos da liga, some pontos no ranking e dispute troféus e insígnias. Tem prêmio para quem lidera, para quem brilha com seu tipo favorito e para quem vence com tipos diferentes.</p>
       <div class="rules">
         <div class="rule"><span class="k">3 · 1 · 0</span><h3>Pontos por partida</h3><p>Vitória 3, empate 1, derrota 0.</p></div>
@@ -247,9 +241,30 @@ const PAGES = {
         <div class="rule"><span class="k">Tipo</span><h3>Insígnia de tipo</h3><p>Maior pontuação em cada tipo de deck.</p></div>
         <div class="rule"><span class="k">+ tipos</span><h3>Troféu Versátil</h3><p>Mais 1º lugares com tipos de deck diferentes.</p></div>
       </div>
-      <p class="lead">Tudo isso além dos prêmios de cada evento. Acompanhe sua posição no <a href="#ranking">Ranking</a>!</p>
-      <h2>Banlist</h2>
-      ${banlist}`);
+      <p class="lead">Tudo isso além dos prêmios de cada evento. Acompanhe sua posição no <a href="#ranking">Ranking</a>!</p>`);
+    }
+    if (sub === "banlist") {
+      const bl = DADOS.banlist || { cartas: [] };
+      const fonte = urlSegura(bl.fonte);
+      return interna(`${abasSecao("regras", "banlist")}<div><span class="eyebrow">Formato</span><h1>Regras <small>Banlist</small></h1></div>
+      ${(bl.cartas || []).length
+        ? `<p class="lead">Cartas proibidas no GLC. Treinadores e Energias valem em todas as versões; Pokémon, só na impressão listada.</p>
+        <div class="table-box" role="region" aria-label="Banlist" tabindex="0"><table>
+          <thead><tr><th>Carta</th><th>Coleção</th><th>Número</th><th>Vale para</th></tr></thead>
+          <tbody>${bl.cartas.map(c => `<tr><td>${esc(c.nome)}</td><td>${esc(c.colecao)}</td><td>${esc(c.numero)}</td><td>${c.todas_versoes ? "Todas as versões" : "Só esta carta"}</td></tr>`).join("")}</tbody>
+        </table></div>
+        <p class="lead">Atualizada em ${dataBR(bl.atualizado_em)}.${fonte ? ` Fonte: <a href="${esc(fonte)}" target="_blank" rel="noopener">${esc(fonte)}</a>` : ""}</p>`
+        : vazio("Banlist ainda não importada.", "Consulte a lista oficial em gymleaderchallenge.com enquanto ela não é publicada aqui.")}`);
+    }
+    return interna(`${abasSecao("regras", "")}<div><span class="eyebrow">Formato</span><h1>Regras do GLC</h1></div>
+      <p class="lead">A liga segue as regras oficiais do Gym Leader Challenge. As regras da liga prevalecem em caso de conflito.</p>
+      <div class="rules">
+        <div class="rule"><span class="k">60</span><h3>Cartas no deck</h3><p>Uma cópia de cada carta, exceto Energias Básicas.</p></div>
+        <div class="rule"><span class="k">1</span><h3>Tipo de Pokémon</h3><p>Todos os Pokémon do deck compartilham o mesmo tipo.</p></div>
+        <div class="rule"><span class="k">0</span><h3>Pokémon com Regra</h3><p>Sem Pokémon ex, V, VSTAR, VMAX, GX e similares, e sem cartas ACE SPEC.</p></div>
+      </div>
+      <a class="btn btn-line" href="https://gymleaderchallenge.com" target="_blank" rel="noopener">Regras completas em gymleaderchallenge.com</a>
+      <p class="lead">Algumas cartas são proibidas: veja a <a href="#regras/banlist">Banlist</a>.</p>`);
   },
 
   /* #jogadores = lista; #jogadores/<id> = perfil */
@@ -258,16 +273,25 @@ const PAGES = {
   }
 };
 
-/* Botões do topo da aba Decks: Top 3 dos eventos ou decks comunitários (sub-rota, para o link poder ser compartilhado) */
-function abasDecks(ativa) {
-  const aba = (sub, icone, rotulo) => `<a class="decks-aba" href="#decks${sub ? `/${sub}` : ""}"${ativa === sub ? ` aria-current="page"` : ""}>${icone}${rotulo}</a>`;
-  return `<nav class="decks-abas" aria-label="Listas de decks">${aba("", ICONES.ranking, "Top 3")}${aba("comunitarios", ICONES.jogadores, "Comunitários")}</nav>`;
+/* Botões do topo das abas Calendário, Ranking, Decks e Regras (sub-rotas, para o link poder ser compartilhado).
+   Cada aba: [sub-rota ("" = principal), ícone, rótulo, título da página (só nas sub-rotas)]. */
+const SUBABAS = {
+  calendario: ["Eventos", [["", "calendario", "Próximos"], ["realizados", "feito", "Realizados", "Eventos realizados"]]],
+  ranking: ["Seções do ranking", [["", "pontos", "Pontuação"], ["titulos", "medalha", "1º lugares", "Ranking: 1º lugares"]]],
+  decks: ["Listas de decks", [["", "ranking", "Top 3"], ["comunitarios", "jogadores", "Comunitários", "Decks comunitários"]]],
+  regras: ["Seções das regras", [["", "regras", "Formato"], ["banlist", "proibido", "Banlist", "Banlist"], ["temporada", "ranking", "Temporada", "Temporada 2027"]]]
+};
+function abasSecao(sec, ativa) {
+  const [rotulo, abas] = SUBABAS[sec];
+  const aba = ([sub, icone, texto]) => `<a class="sub-aba" href="#${sec}${sub ? `/${sub}` : ""}"${ativa === sub ? ` aria-current="page"` : ""}>${ICONES[icone]}${texto}</a>`;
+  return `<nav class="sub-abas" aria-label="${rotulo}">${abas.map(aba).join("")}</nav>`;
 }
+const tituloSubaba = r => ((SUBABAS[r.sec] || [, []])[1].find(a => a[0] && a[0] === r.sub) || [])[3];
 
 /* Decks comunitários: listas montadas pela comunidade (data/decks-comunitarios.json, cadastradas no painel).
    Um cartão por deck; o botão abre o pop-up com as cartas e o texto "Como jogar". Filtro de tipo sem mudar a rota. */
 function decksComunitariosPagina() {
-  const topo = `${abasDecks("comunitarios")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks <small>Comunitários</small></h1></div>`;
+  const topo = `${abasSecao("decks", "comunitarios")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks <small>Comunitários</small></h1></div>`;
   const decks = decksComunitarios();
   if (!decks.length) {
     return interna(`${topo}${vazio("Nenhum deck comunitário ainda.", "As listas da comunidade aparecem aqui assim que forem cadastradas.")}`);
@@ -521,38 +545,36 @@ function htmlEstatCartas(periodo) {
     <p class="nota">Listas: em quantas listas do Top 3 a carta aparece (edições diferentes contam como a mesma carta). Energia Básica fica de fora. Só entram as listas cadastradas carta a carta no painel.</p>`;
 }
 
-/* Conteúdo da aba Ranking para o tipo de evento ("" = todos), o período (ano ou "" = tudo)
-   e o agrupamento da pontuação ("" = por jogador e tipo; "jogador" = total do jogador com todos os tipos) */
-function htmlRanking(tipoEvento, periodo, agrupar) {
+/* Conteúdo da aba Ranking para o tipo de evento ("" = todos), o período (ano ou "" = tudo),
+   o agrupamento da pontuação ("" = por jogador e tipo; "jogador" = total do jogador com todos os tipos)
+   e o botão do topo ("" = Pontuação; "titulos" = 1º lugares) */
+function htmlRanking(tipoEvento, periodo, agrupar, aba) {
   const { inicio, fim } = periodoDatas(periodo);
+  if (aba === "titulos") {
+    const titulos = titulosPorJogador(tipoEvento, inicio, fim);
+    return titulos.length ? `<ol class="titulos">${titulos.map(t => `<li>
+        <span class="tit-quem"><a href="${linkPerfil(t.jogador_id)}">${esc(apelidoDe(t.jogador_id))}</a> <b>${t.total}</b></span>
+        <span class="tit-tipos">${t.tipos.map(x => `<span class="tit-tipo">${x.tipo ? htmlTipo(x.tipo) : `<span class="tit-sem" title="Tipo não informado">?</span>`}<span class="tit-n" title="${x.n} ${x.n === 1 ? "vitória" : "vitórias"}">${x.n}</span></span>`).join("")}</span>
+      </li>`).join("")}</ol>` : vazio("Nenhum 1º lugar com esse filtro.", "Escolha outro tipo de evento ou período.");
+  }
   const porJogador = agrupar === "jogador";
   const linhas = rankingPontos(tipoEvento, inicio, fim, porJogador);
   if (!linhas.length) return vazio("Nenhum resultado com esse filtro.", "Escolha outro tipo de evento ou período.");
   const icones = tipos => tipos.length ? tipos.map(t => t ? htmlTipo(t) : `<small class="muted">sem tipo</small>`).join("") : `<small class="muted">sem tipo</small>`;
   const chip = (valor, rotulo) => `<button type="button" class="chip-filtro" data-filtro="rk-agrupar" data-valor="${valor}" aria-pressed="${agrupar === valor}">${rotulo}</button>`;
-  const titulos = titulosPorJogador(tipoEvento, inicio, fim);
-  return `<section class="decks-sec" aria-labelledby="rk-titulo">
-      <h2 id="rk-titulo">Pontuação</h2>
-      <div class="filtros" role="group" aria-label="Agrupar a pontuação">${chip("", "Por tipo de deck")}${chip("jogador", "Total do jogador")}</div>
+  return `<div class="filtros" role="group" aria-label="Agrupar a pontuação">${chip("", "Por tipo de deck")}${chip("jogador", "Total do jogador")}</div>
       <div class="table-box" role="region" aria-label="Ranking por pontos" tabindex="0"><table class="tab-est tab-ranking">
         <thead><tr><th>Pos.</th><th>Jogador e tipo</th><th>Pontos</th><th>V-D-E</th><th>Eventos</th></tr></thead>
         <tbody>${linhas.map(l => `<tr><td>${l.posicao}º</td><td><span class="tipo-linha"><a href="${linkPerfil(l.jogador_id)}">${esc(apelidoDe(l.jogador_id))}</a>${icones(l.tipos)}</span></td><td><b>${l.pontos}</b></td><td>${l.v}-${l.d}-${l.e}</td><td>${l.eventos}</td></tr>`).join("")}</tbody></table></div>
-      <p class="nota">Pontos: vitória 3, empate 1, derrota 0; o bye conta como vitória. Desempate: mais vitórias, depois menos derrotas.${porJogador ? "" : " Quem jogou com mais de um tipo aparece uma vez por tipo."} Mesmos pontos e mesmo V-D-E dividem a posição.</p>
-    </section>
-    <section class="decks-sec" aria-labelledby="tit-titulo">
-      <h2 id="tit-titulo">1º lugares</h2>
-      ${titulos.length ? `<ol class="titulos">${titulos.map(t => `<li>
-        <span class="tit-quem"><a href="${linkPerfil(t.jogador_id)}">${esc(apelidoDe(t.jogador_id))}</a> <b>${t.total}</b></span>
-        <span class="tit-tipos">${t.tipos.map(x => `<span class="tit-tipo">${x.tipo ? htmlTipo(x.tipo) : `<span class="tit-sem" title="Tipo não informado">?</span>`}<span class="tit-n" title="${x.n} ${x.n === 1 ? "vitória" : "vitórias"}">${x.n}</span></span>`).join("")}</span>
-      </li>`).join("")}</ol>` : `<p class="nota">Nenhum 1º lugar com esse filtro.</p>`}
-    </section>`;
+      <p class="nota">Pontos: vitória 3, empate 1, derrota 0; o bye conta como vitória. Desempate: mais vitórias, depois menos derrotas.${porJogador ? "" : " Quem jogou com mais de um tipo aparece uma vez por tipo."} Mesmos pontos e mesmo V-D-E dividem a posição.</p>`;
 }
 
 function aplicarFiltroRanking(chip) {
   const pagina = chip.closest(".page");
   pagina.querySelectorAll(`[data-filtro="${chip.dataset.filtro}"]`).forEach(b => b.setAttribute("aria-pressed", String(b === chip)));
   const ativo = grupo => pagina.querySelector(`[data-filtro="${grupo}"][aria-pressed="true"]`)?.dataset.valor || "";
-  pagina.querySelector(".ranking-conteudo").innerHTML = htmlRanking(ativo("rk-evento"), ativo("rk-periodo"), ativo("rk-agrupar"));
+  const caixa = pagina.querySelector(".ranking-conteudo");
+  caixa.innerHTML = htmlRanking(ativo("rk-evento"), ativo("rk-periodo"), ativo("rk-agrupar"), caixa.dataset.aba);
 }
 
 /* Filtros da aba Decks: um chip ativo por grupo. O período refaz a tabela e vale também para a lista; o tipo vale só para a lista */
@@ -681,8 +703,7 @@ function render() {
   moverInd(linkAtivo());
   if (rota.sec !== "inicio") linkAtivo()?.scrollIntoView({ inline: "center", block: "nearest" });
   const nomeSec = MENU.find(m => m[0] === rota.sec)[1];
-  const titulo = rota.sec === "jogadores" && rota.sub ? apelidoDe(rota.sub)
-    : rota.sec === "decks" && rota.sub === "comunitarios" ? "Decks comunitários" : nomeSec;
+  const titulo = rota.sec === "jogadores" && rota.sub ? apelidoDe(rota.sub) : tituloSubaba(rota) || nomeSec;
   document.title = rota.sec === "inicio" ? "Liga GLC Roraima" : `${titulo} | Liga GLC Roraima`;
 
   const novo = document.createElement("div");
