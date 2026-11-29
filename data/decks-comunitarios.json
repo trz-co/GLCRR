@@ -1797,5 +1797,587 @@
       }
     ],
     "atualizado_em": "2026-11-29"
+  },
+  {
+    "id": "legiao-metalica",
+    "nome": "Legião Metálica",
+    "tipo_pokemon": "Metal",
+    "autor": "kaio-macedo",
+    "resumo": "Precisão e resistência! Este deck não depende de um único atacante. Seu diferencial está na capacidade de distribuir energias, alternar entre diferentes Pokémon e dificultar as respostas do adversário.\n\nA base da estratégia é Bronzong, cuja habilidade Conexões Metálicas permite recuperar uma Energia Metálica da pilha de descarte e ligá-la a um Pokémon do Banco. Duraludon também contribui com seu ataque Afiador Metálico, causando 30 de dano e recuperando uma energia do descarte para um dos seus Pokémon. Já Revavroom ajuda a manter a mão abastecida, descartando uma energia para comprar cartas até completar seis.\n\nO grande destaque ofensivo é Archaludon. Com 180 PS, seu ataque Ataque Revestido causa 120 de dano e ainda impede que ataques de Pokémon Básicos causem dano a ele durante o próximo turno adversário. Uma excelente opção para enfrentar decks que dependem de atacantes básicos.\n\nMas o arsenal não para por aí! Zacian oferece uma alternativa de ataque de baixo custo, enquanto Zamazenta pode causar 220 de dano quando um dos seus Pokémon foi Nocauteado no turno anterior. Iron Crown também merece atenção, especialmente contra adversários que mantêm muitos Pokémon no Banco, podendo aumentar consideravelmente seu dano. Cobalion e Jirachi completam o conjunto com recursos de proteção e busca.\n\nA proposta é aproveitar Bronzong para recuperar energias e construir sua ofensiva gradualmente. O Monte Coronet também ajuda nessa tarefa, permitindo recuperar Energias Metálicas Básicas da pilha de descarte para a mão. Assim, mesmo após perder um atacante, você tem condições de preparar outro e continuar pressionando.\n\nMUITO CUIDADO: A aceleração depende bastante de Bronzong e da manutenção de energias na pilha de descarte. Além disso, com apenas sete Energias Metálicas Básicas, é importante evitar descartes desnecessários e proteger seus Pokémon de suporte. Sem eles, o deck perde boa parte de sua capacidade de manter uma ofensiva constante.",
+    "cartas": [
+      {
+        "qtd": 1,
+        "nome": "Bronzor",
+        "colecao": "OBF",
+        "numero": "144",
+        "categoria": "Pokémon",
+        "id": "sv03-144",
+        "img": "https://assets.tcgdex.net/en/sv/sv03/144/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Bronzong",
+        "colecao": "PHF",
+        "numero": "61",
+        "categoria": "Pokémon",
+        "id": "xy4-61",
+        "img": "https://assets.tcgdex.net/en/xy/xy4/61/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Bronzor"
+      },
+      {
+        "qtd": 1,
+        "nome": "Duraludon",
+        "colecao": "RCL",
+        "numero": "138",
+        "categoria": "Pokémon",
+        "id": "swsh2-138",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/138/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Archaludon",
+        "colecao": "PFL",
+        "numero": "75",
+        "categoria": "Pokémon",
+        "id": "me02-075",
+        "img": "https://assets.tcgdex.net/en/me/me02/075/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Duraludon"
+      },
+      {
+        "qtd": 1,
+        "nome": "Varoom",
+        "colecao": "SFA",
+        "numero": "43",
+        "categoria": "Pokémon",
+        "id": "sv06.5-043",
+        "img": "https://assets.tcgdex.net/en/sv/sv06.5/043/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Revavroom",
+        "colecao": "SVI",
+        "numero": "142",
+        "categoria": "Pokémon",
+        "id": "sv01-142",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/142/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Varoom"
+      },
+      {
+        "qtd": 1,
+        "nome": "Cobalion",
+        "colecao": "STS",
+        "numero": "74",
+        "categoria": "Pokémon",
+        "id": "xy11-74",
+        "img": "https://assets.tcgdex.net/en/xy/xy11/74/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Iron Crown",
+        "colecao": "SSP",
+        "numero": "132",
+        "categoria": "Pokémon",
+        "id": "sv08-132",
+        "img": "https://assets.tcgdex.net/en/sv/sv08/132/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Jirachi",
+        "colecao": "TEU",
+        "numero": "99",
+        "categoria": "Pokémon",
+        "id": "sm9-99",
+        "img": "https://assets.tcgdex.net/en/sm/sm9/99/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Zacian",
+        "colecao": "30C",
+        "numero": "106",
+        "categoria": "Pokémon",
+        "id": "30th-106",
+        "img": "https://assets.tcgdex.net/en/me/30th/106/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Zamazenta",
+        "colecao": "CRZ",
+        "numero": "97",
+        "categoria": "Pokémon",
+        "id": "swsh12.5-097",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/097/low.webp",
+        "tipos": [
+          "Metal"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arven",
+        "colecao": "OBF",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv03-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv03/186/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Boss's Orders",
+        "colecao": "MEG",
+        "numero": "114",
+        "categoria": "Treinador",
+        "id": "me01-114",
+        "img": "https://assets.tcgdex.net/en/me/me01/114/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma",
+        "colecao": "BUS",
+        "numero": "115",
+        "categoria": "Treinador",
+        "id": "sm3-115",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/115/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma & Hala",
+        "colecao": "CEC",
+        "numero": "193",
+        "categoria": "Treinador",
+        "id": "sm12-193",
+        "img": "https://assets.tcgdex.net/en/sm/sm12/193/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hex Maniac",
+        "colecao": "AOR",
+        "numero": "75",
+        "categoria": "Treinador",
+        "id": "xy7-75",
+        "img": "https://assets.tcgdex.net/en/xy/xy7/75/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Iono",
+        "colecao": "PAL",
+        "numero": "185",
+        "categoria": "Treinador",
+        "id": "sv02-185",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/185/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lillie's Determination",
+        "colecao": "MEG",
+        "numero": "119",
+        "categoria": "Treinador",
+        "id": "me01-119",
+        "img": "https://assets.tcgdex.net/en/me/me01/119/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Marnie",
+        "colecao": "SSH",
+        "numero": "169",
+        "categoria": "Treinador",
+        "id": "swsh1-169",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/169/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Philippe",
+        "colecao": "CRI",
+        "numero": "79",
+        "categoria": "Treinador",
+        "id": "me04-079",
+        "img": "https://assets.tcgdex.net/en/me/me04/079/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Professor's Research",
+        "colecao": "JTG",
+        "numero": "155",
+        "categoria": "Treinador",
+        "id": "sv09-155",
+        "img": "https://assets.tcgdex.net/en/sv/sv09/155/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Raihan",
+        "colecao": "EVS",
+        "numero": "152",
+        "categoria": "Treinador",
+        "id": "swsh7-152",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh7/152/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Teammates",
+        "colecao": "PRC",
+        "numero": "141",
+        "categoria": "Treinador",
+        "id": "xy5-141",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/141/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Buddy-Buddy Poffin",
+        "colecao": "TEF",
+        "numero": "144",
+        "categoria": "Treinador",
+        "id": "sv05-144",
+        "img": "https://assets.tcgdex.net/en/sv/sv05/144/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Escape Rope",
+        "colecao": "BST",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "swsh5-125",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Evolution Incense",
+        "colecao": "SSH",
+        "numero": "163",
+        "categoria": "Treinador",
+        "id": "swsh1-163",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/163/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Evosoda",
+        "colecao": "XY",
+        "numero": "116",
+        "categoria": "Treinador",
+        "id": "xy1-116",
+        "img": "https://assets.tcgdex.net/en/xy/xy1/116/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Field Blower",
+        "colecao": "GRI",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "sm2-125",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hisuian Heavy Ball",
+        "colecao": "ASR",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "swsh10-146",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Metal Saucer",
+        "colecao": "SSH",
+        "numero": "170",
+        "categoria": "Treinador",
+        "id": "swsh1-170",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/170/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Nest Ball",
+        "colecao": "SVI",
+        "numero": "181",
+        "categoria": "Treinador",
+        "id": "sv01-181",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/181/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Night Stretcher",
+        "colecao": "ASC",
+        "numero": "196",
+        "categoria": "Treinador",
+        "id": "me02.5-196",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/196/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Poké Pad",
+        "colecao": "POR",
+        "numero": "81",
+        "categoria": "Treinador",
+        "id": "me03-081",
+        "img": "https://assets.tcgdex.net/en/me/me03/081/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Pokégear 3.0",
+        "colecao": "SVI",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv01-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/186/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Professor's Letter",
+        "colecao": "BKT",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "xy8-146",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Quick Ball",
+        "colecao": "FST",
+        "numero": "237",
+        "categoria": "Treinador",
+        "id": "swsh8-237",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh8/237/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rescue Stretcher",
+        "colecao": "GRI",
+        "numero": "130",
+        "categoria": "Treinador",
+        "id": "sm2-130",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/130/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Reset Stamp",
+        "colecao": "UNM",
+        "numero": "206",
+        "categoria": "Treinador",
+        "id": "sm11-206",
+        "img": "https://assets.tcgdex.net/en/sm/sm11/206/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Scoop Up Net",
+        "colecao": "RCL",
+        "numero": "165",
+        "categoria": "Treinador",
+        "id": "swsh2-165",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/165/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Super Rod",
+        "colecao": "PAL",
+        "numero": "188",
+        "categoria": "Treinador",
+        "id": "sv02-188",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/188/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Ultra Ball",
+        "colecao": "MEG",
+        "numero": "131",
+        "categoria": "Treinador",
+        "id": "me01-131",
+        "img": "https://assets.tcgdex.net/en/me/me01/131/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "VS Seeker",
+        "colecao": "PHF",
+        "numero": "109",
+        "categoria": "Treinador",
+        "id": "xy4-109",
+        "img": "https://assets.tcgdex.net/en/xy/xy4/109/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Escape Board",
+        "colecao": "UPR",
+        "numero": "122",
+        "categoria": "Treinador",
+        "id": "sm5-122",
+        "img": "https://assets.tcgdex.net/en/sm/sm5/122/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Fighting Fury Belt",
+        "colecao": "BKP",
+        "numero": "99",
+        "categoria": "Treinador",
+        "id": "xy9-99",
+        "img": "https://assets.tcgdex.net/en/xy/xy9/99/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Float Stone",
+        "colecao": "BKT",
+        "numero": "137",
+        "categoria": "Treinador",
+        "id": "xy8-137",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/137/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Muscle Band",
+        "colecao": "XY",
+        "numero": "121",
+        "categoria": "Treinador",
+        "id": "xy1-121",
+        "img": "https://assets.tcgdex.net/en/xy/xy1/121/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Vitality Band",
+        "colecao": "SVI",
+        "numero": "197",
+        "categoria": "Treinador",
+        "id": "sv01-197",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/197/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Artazon",
+        "colecao": "PAL",
+        "numero": "171",
+        "categoria": "Treinador",
+        "id": "sv02-171",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/171/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Mt. Coronet",
+        "colecao": "UPR",
+        "numero": "130",
+        "categoria": "Treinador",
+        "id": "sm5-130",
+        "img": "https://assets.tcgdex.net/en/sm/sm5/130/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Parallel City",
+        "colecao": "BKT",
+        "numero": "145",
+        "categoria": "Treinador",
+        "id": "xy8-145",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/145/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 7,
+        "nome": "Basic Metal Energy",
+        "colecao": "MEE",
+        "numero": "16",
+        "categoria": "Energia",
+        "id": "mee-016",
+        "basica": true
+      },
+      {
+        "qtd": 1,
+        "nome": "Capture Energy",
+        "colecao": "RCL",
+        "numero": "171",
+        "categoria": "Energia",
+        "id": "swsh2-171",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/171/low.webp"
+      },
+      {
+        "qtd": 1,
+        "nome": "Counter Energy",
+        "colecao": "CIN",
+        "numero": "100",
+        "categoria": "Energia",
+        "id": "sm4-100",
+        "img": "https://assets.tcgdex.net/en/sm/sm4/100/low.webp"
+      },
+      {
+        "qtd": 1,
+        "nome": "Magnetic Metal Energy",
+        "colecao": "CRI",
+        "numero": "85",
+        "categoria": "Energia",
+        "id": "me04-085",
+        "img": "https://assets.tcgdex.net/en/me/me04/085/low.webp"
+      }
+    ],
+    "atualizado_em": "2026-11-29"
   }
 ]
