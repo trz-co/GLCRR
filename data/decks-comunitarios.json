@@ -1,7 +1,7 @@
 [
   {
     "id": "okidogi-e-amigos",
-    "nome": "Okidogi e amigos",
+    "nome": "Okidogi e Amigos",
     "tipo_pokemon": "Lutador",
     "autor": "kaio-macedo",
     "cartas": [
@@ -12,7 +12,6 @@
         "numero": "42",
         "categoria": "Pokémon",
         "id": "me03-042",
-        "img": "https://assets.tcgdex.net/en/me/me03/042/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -25,7 +24,6 @@
         "numero": "43",
         "categoria": "Pokémon",
         "id": "me03-043",
-        "img": "https://assets.tcgdex.net/en/me/me03/043/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -39,7 +37,6 @@
         "numero": "72",
         "categoria": "Pokémon",
         "id": "me01-072",
-        "img": "https://assets.tcgdex.net/en/me/me01/072/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -52,7 +49,6 @@
         "numero": "73",
         "categoria": "Pokémon",
         "id": "me01-073",
-        "img": "https://assets.tcgdex.net/en/me/me01/073/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -66,7 +62,6 @@
         "numero": "74",
         "categoria": "Pokémon",
         "id": "me01-074",
-        "img": "https://assets.tcgdex.net/en/me/me01/074/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -79,7 +74,6 @@
         "numero": "75",
         "categoria": "Pokémon",
         "id": "me01-075",
-        "img": "https://assets.tcgdex.net/en/me/me01/075/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -92,7 +86,6 @@
         "numero": "111",
         "categoria": "Pokémon",
         "id": "sv06-111",
-        "img": "https://assets.tcgdex.net/en/sv/sv06/111/low.webp",
         "tipos": [
           "Fighting"
         ],
@@ -105,7 +98,6 @@
         "numero": "95",
         "categoria": "Treinador",
         "id": "xy3-95",
-        "img": "https://assets.tcgdex.net/en/xy/xy3/95/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -115,7 +107,6 @@
         "numero": "186",
         "categoria": "Treinador",
         "id": "sv03-186",
-        "img": "https://assets.tcgdex.net/en/sv/sv03/186/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -125,7 +116,6 @@
         "numero": "176",
         "categoria": "Treinador",
         "id": "sv10-176",
-        "img": "https://assets.tcgdex.net/en/sv/sv10/176/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -135,7 +125,6 @@
         "numero": "166",
         "categoria": "Treinador",
         "id": "swsh2-166",
-        "img": "https://assets.tcgdex.net/en/swsh/swsh2/166/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -145,7 +134,6 @@
         "numero": "119",
         "categoria": "Treinador",
         "id": "me01-119",
-        "img": "https://assets.tcgdex.net/en/me/me01/119/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -155,7 +143,6 @@
         "numero": "84",
         "categoria": "Treinador",
         "id": "sv10.5w-084",
-        "img": "https://assets.tcgdex.net/en/sv/sv10.5w/084/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -165,7 +152,6 @@
         "numero": "193",
         "categoria": "Treinador",
         "id": "sm12-193",
-        "img": "https://assets.tcgdex.net/en/sm/sm12/193/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -185,7 +171,6 @@
         "numero": "145",
         "categoria": "Treinador",
         "id": "swsh6-145",
-        "img": "https://assets.tcgdex.net/en/swsh/swsh6/145/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -195,7 +180,6 @@
         "numero": "85",
         "categoria": "Treinador",
         "id": "me03-085",
-        "img": "https://assets.tcgdex.net/en/me/me03/085/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -215,7 +199,6 @@
         "numero": "112",
         "categoria": "Treinador",
         "id": "sm3-112",
-        "img": "https://assets.tcgdex.net/en/sm/sm3/112/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -225,7 +208,6 @@
         "numero": "183",
         "categoria": "Treinador",
         "id": "sv01-183",
-        "img": "https://assets.tcgdex.net/en/sv/sv01/183/low.webp",
         "subtipo": "Apoiador"
       },
       {
@@ -255,7 +237,6 @@
         "numero": "146",
         "categoria": "Treinador",
         "id": "swsh10-146",
-        "img": "https://assets.tcgdex.net/en/swsh/swsh10/146/low.webp",
         "subtipo": "Item"
       },
       {
@@ -265,7 +246,6 @@
         "numero": "225",
         "categoria": "Treinador",
         "id": "swsh8-225",
-        "img": "https://assets.tcgdex.net/en/swsh/swsh8/225/low.webp",
         "subtipo": "Item"
       },
       {
@@ -284,7 +264,6 @@
         "numero": "186",
         "categoria": "Treinador",
         "id": "sv01-186",
-        "img": "https://assets.tcgdex.net/en/sv/sv01/186/low.webp",
         "subtipo": "Item"
       },
       {
@@ -314,7 +293,6 @@
         "numero": "171",
         "categoria": "Treinador",
         "id": "sv01-171",
-        "img": "https://assets.tcgdex.net/en/sv/sv01/171/low.webp",
         "subtipo": "Item"
       },
       {
@@ -324,7 +302,6 @@
         "numero": "163",
         "categoria": "Treinador",
         "id": "sv04-163",
-        "img": "https://assets.tcgdex.net/en/sv/sv04/163/low.webp",
         "subtipo": "Item"
       },
       {
@@ -344,7 +321,6 @@
         "numero": "116",
         "categoria": "Treinador",
         "id": "me01-116",
-        "img": "https://assets.tcgdex.net/en/me/me01/116/low.webp",
         "subtipo": "Item"
       },
       {
@@ -364,7 +340,6 @@
         "numero": "124",
         "categoria": "Treinador",
         "id": "me01-124",
-        "img": "https://assets.tcgdex.net/en/me/me01/124/low.webp",
         "subtipo": "Item"
       },
       {
@@ -374,7 +349,6 @@
         "numero": "196",
         "categoria": "Treinador",
         "id": "me02.5-196",
-        "img": "https://assets.tcgdex.net/en/me/me02.5/196/low.webp",
         "subtipo": "Item"
       },
       {
@@ -414,7 +388,6 @@
         "numero": "125",
         "categoria": "Treinador",
         "id": "swsh5-125",
-        "img": "https://assets.tcgdex.net/en/swsh/swsh5/125/low.webp",
         "subtipo": "Item"
       },
       {
@@ -433,7 +406,6 @@
         "numero": "92",
         "categoria": "Treinador",
         "id": "xy4-92",
-        "img": "https://assets.tcgdex.net/en/xy/xy4/92/low.webp",
         "subtipo": "Item"
       },
       {
