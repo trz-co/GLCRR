@@ -1191,5 +1191,611 @@
       }
     ],
     "atualizado_em": "2026-11-29"
+  },
+  {
+    "id": "mega-plantas",
+    "nome": "Mega Plantas",
+    "tipo_pokemon": "Planta",
+    "autor": "kaio-macedo",
+    "resumo": "Este deck de Grama aposta na evolução de seus Pokémon e na aceleração de energias para construir um campo capaz de causar muito dano e suportar ataques adversários.\n\nSeu principal motor energético é a combinação de Cherrim e Meganium. A habilidade Florescer Primaveril de Cherrim permite ligar quantas Energias de Grama desejar da mão aos seus Pokémon durante o turno. Já Meganium possui Espichada Selvagem, fazendo com que cada Energia de Grama Básica ligada aos seus Pokémon forneça duas energias. Juntos, eles permitem preparar seus atacantes com muita velocidade.\n\nEntre os principais atacantes, Torterra se destaca por seu ataque Evocompressão, que causa 50 de dano para cada Pokémon de Evolução seu em campo. Quanto mais evoluções você conseguir manter, maior será seu potencial de dano! Outra opção é Exeggutor de Alola, que possui 150 PS e recebe mais 250 PS caso tenha pelo menos seis Energias de Grama ligadas, chegando a impressionantes 400 PS. Seu ataque ainda causa 150 de dano e recupera 50 PS.\n\nO deck também conta com ótimos suportes. Beautifly permite comprar cartas até completar seis na mão, enquanto Roserade pode buscar qualquer carta do baralho ao evoluir. Shaymin protege seus Pokémon no Banco contra danos de ataques de Pokémon adversários sem Caixa de Regras, e Budew dificulta a preparação do oponente ao impedir o uso de cartas de Item durante o próximo turno.\n\nA estratégia consiste em desenvolver suas linhas evolutivas, estabelecer Cherrim e Meganium e distribuir energias para fortalecer seus atacantes. A Floresta da Vitalidade também ajuda nesse processo, permitindo evoluir Pokémon de Grama no mesmo turno em que entram em campo, exceto no primeiro turno.\n\nMUITO CUIDADO: O deck depende de várias linhas evolutivas para funcionar plenamente. Perder Cherrim ou Meganium pode comprometer sua aceleração de energia, enquanto a ausência de Pokémon de Evolução em campo reduz consideravelmente o dano de Torterra. Proteja seus suportes e procure dese",
+    "cartas": [
+      {
+        "qtd": 1,
+        "nome": "Cherubi",
+        "colecao": "30C",
+        "numero": "6",
+        "categoria": "Pokémon",
+        "id": "30th-006",
+        "img": "https://assets.tcgdex.net/en/me/30th/006/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Cherrim",
+        "colecao": "BST",
+        "numero": "8",
+        "categoria": "Pokémon",
+        "id": "swsh5-8",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/8/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Cherubi"
+      },
+      {
+        "qtd": 1,
+        "nome": "Wurmple",
+        "colecao": "ASC",
+        "numero": "11",
+        "categoria": "Pokémon",
+        "id": "me02.5-011",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/011/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Silcoon",
+        "colecao": "ROS",
+        "numero": "4",
+        "categoria": "Pokémon",
+        "id": "xy6-4",
+        "img": "https://assets.tcgdex.net/en/xy/xy6/4/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Wurmple"
+      },
+      {
+        "qtd": 1,
+        "nome": "Beautifly",
+        "colecao": "LOR",
+        "numero": "8",
+        "categoria": "Pokémon",
+        "id": "swsh11-008",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh11/008/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Silcoon"
+      },
+      {
+        "qtd": 1,
+        "nome": "Exeggcute",
+        "colecao": "MEG",
+        "numero": "4",
+        "categoria": "Pokémon",
+        "id": "me01-004",
+        "img": "https://assets.tcgdex.net/en/me/me01/004/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Alolan Exeggutor",
+        "colecao": "30C",
+        "numero": "2",
+        "categoria": "Pokémon",
+        "id": "30th-002",
+        "img": "https://assets.tcgdex.net/en/me/30th/002/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage1"
+      },
+      {
+        "qtd": 1,
+        "nome": "Turtwig",
+        "colecao": "UPR",
+        "numero": "6",
+        "categoria": "Pokémon",
+        "id": "sm5-6",
+        "img": "https://assets.tcgdex.net/en/sm/sm5/6/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Grotle",
+        "colecao": "BRS",
+        "numero": "7",
+        "categoria": "Pokémon",
+        "id": "swsh9-007",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh9/007/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Turtwig"
+      },
+      {
+        "qtd": 1,
+        "nome": "Torterra",
+        "colecao": "BRS",
+        "numero": "8",
+        "categoria": "Pokémon",
+        "id": "swsh9-008",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh9/008/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Grotle"
+      },
+      {
+        "qtd": 1,
+        "nome": "Roselia",
+        "colecao": "LOR",
+        "numero": "14",
+        "categoria": "Pokémon",
+        "id": "swsh11-014",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh11/014/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Roserade",
+        "colecao": "DRX",
+        "numero": "15",
+        "categoria": "Pokémon",
+        "id": "bw6-15",
+        "img": "https://assets.tcgdex.net/en/bw/bw6/15/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Roselia"
+      },
+      {
+        "qtd": 1,
+        "nome": "Chikorita",
+        "colecao": "MEG",
+        "numero": "8",
+        "categoria": "Pokémon",
+        "id": "me01-008",
+        "img": "https://assets.tcgdex.net/en/me/me01/008/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Bayleef",
+        "colecao": "BKP",
+        "numero": "2",
+        "categoria": "Pokémon",
+        "id": "xy9-2",
+        "img": "https://assets.tcgdex.net/en/xy/xy9/2/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Chikorita"
+      },
+      {
+        "qtd": 1,
+        "nome": "Meganium",
+        "colecao": "MEG",
+        "numero": "10",
+        "categoria": "Pokémon",
+        "id": "me01-010",
+        "img": "https://assets.tcgdex.net/en/me/me01/010/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Bayleef"
+      },
+      {
+        "qtd": 1,
+        "nome": "Tropius",
+        "colecao": "EVS",
+        "numero": "6",
+        "categoria": "Pokémon",
+        "id": "swsh7-6",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh7/6/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Shaymin",
+        "colecao": "DRI",
+        "numero": "10",
+        "categoria": "Pokémon",
+        "id": "sv10-010",
+        "img": "https://assets.tcgdex.net/en/sv/sv10/010/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Budew",
+        "colecao": "ASC",
+        "numero": "16",
+        "categoria": "Pokémon",
+        "id": "me02.5-016",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/016/low.webp",
+        "tipos": [
+          "Grass"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Dawn",
+        "colecao": "PFL",
+        "numero": "87",
+        "categoria": "Treinador",
+        "id": "me02-087",
+        "img": "https://assets.tcgdex.net/en/me/me02/087/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lillie's Determination",
+        "colecao": "MEG",
+        "numero": "119",
+        "categoria": "Treinador",
+        "id": "me01-119",
+        "img": "https://assets.tcgdex.net/en/me/me01/119/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Iono",
+        "colecao": "PAL",
+        "numero": "185",
+        "categoria": "Treinador",
+        "id": "sv02-185",
+        "img": "https://assets.tcgdex.net/en/sv/sv02/185/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lana's Aid",
+        "colecao": "TWM",
+        "numero": "155",
+        "categoria": "Treinador",
+        "id": "sv06-155",
+        "img": "https://assets.tcgdex.net/en/sv/sv06/155/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "N",
+        "colecao": "30C",
+        "numero": "CC18",
+        "categoria": "Treinador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Teammates",
+        "colecao": "PRC",
+        "numero": "141",
+        "categoria": "Treinador",
+        "id": "xy5-141",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/141/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Gladion",
+        "colecao": "CIN",
+        "numero": "95",
+        "categoria": "Treinador",
+        "id": "sm4-95",
+        "img": "https://assets.tcgdex.net/en/sm/sm4/95/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma & Hala",
+        "colecao": "CEC",
+        "numero": "193",
+        "categoria": "Treinador",
+        "id": "sm12-193",
+        "img": "https://assets.tcgdex.net/en/sm/sm12/193/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma",
+        "colecao": "BUS",
+        "numero": "115",
+        "categoria": "Treinador",
+        "id": "sm3-115",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/115/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arven",
+        "colecao": "OBF",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv03-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv03/186/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Professor's Letter",
+        "colecao": "BKT",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "xy8-146",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Revitalizer",
+        "colecao": "GEN",
+        "numero": "70",
+        "categoria": "Treinador",
+        "id": "g1-70",
+        "img": "https://assets.tcgdex.net/en/xy/g1/70/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Nest Ball",
+        "colecao": "SVI",
+        "numero": "181",
+        "categoria": "Treinador",
+        "id": "sv01-181",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/181/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hisuian Heavy Ball",
+        "colecao": "ASR",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "swsh10-146",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Night Stretcher",
+        "colecao": "ASC",
+        "numero": "196",
+        "categoria": "Treinador",
+        "id": "me02.5-196",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/196/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Scoop Up Net",
+        "colecao": "RCL",
+        "numero": "165",
+        "categoria": "Treinador",
+        "id": "swsh2-165",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/165/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rescue Stretcher",
+        "colecao": "GRI",
+        "numero": "130",
+        "categoria": "Treinador",
+        "id": "sm2-130",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/130/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Energy Retrieval",
+        "colecao": "SVI",
+        "numero": "171",
+        "categoria": "Treinador",
+        "id": "sv01-171",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/171/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Buddy-Buddy Poffin",
+        "colecao": "TEF",
+        "numero": "144",
+        "categoria": "Treinador",
+        "id": "sv05-144",
+        "img": "https://assets.tcgdex.net/en/sv/sv05/144/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Poké Pad",
+        "colecao": "POR",
+        "numero": "81",
+        "categoria": "Treinador",
+        "id": "me03-081",
+        "img": "https://assets.tcgdex.net/en/me/me03/081/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Level Ball",
+        "colecao": "BST",
+        "numero": "129",
+        "categoria": "Treinador",
+        "id": "swsh5-129",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/129/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "VS Seeker",
+        "colecao": "PHF",
+        "numero": "109",
+        "categoria": "Treinador",
+        "id": "xy4-109",
+        "img": "https://assets.tcgdex.net/en/xy/xy4/109/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Escape Rope",
+        "colecao": "BST",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "swsh5-125",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Field Blower",
+        "colecao": "GRI",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "sm2-125",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Pokégear 3.0",
+        "colecao": "SVI",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv01-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/186/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Net Ball",
+        "colecao": "LOT",
+        "numero": "187",
+        "categoria": "Treinador",
+        "id": "sm8-187",
+        "img": "https://assets.tcgdex.net/en/sm/sm8/187/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rare Candy",
+        "colecao": "MEG",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "me01-125",
+        "img": "https://assets.tcgdex.net/en/me/me01/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Ultra Ball",
+        "colecao": "MEG",
+        "numero": "131",
+        "categoria": "Treinador",
+        "id": "me01-131",
+        "img": "https://assets.tcgdex.net/en/me/me01/131/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Quick Ball",
+        "colecao": "FST",
+        "numero": "237",
+        "categoria": "Treinador",
+        "id": "swsh8-237",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh8/237/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Luxurious Cape",
+        "colecao": "PAR",
+        "numero": "166",
+        "categoria": "Treinador",
+        "id": "sv04-166",
+        "img": "https://assets.tcgdex.net/en/sv/sv04/166/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Float Stone",
+        "colecao": "BKT",
+        "numero": "137",
+        "categoria": "Treinador",
+        "id": "xy8-137",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/137/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Turffield Stadium",
+        "colecao": "RCL",
+        "numero": "170",
+        "categoria": "Treinador",
+        "id": "swsh2-170",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/170/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Forest of Vitality",
+        "colecao": "MEG",
+        "numero": "117",
+        "categoria": "Treinador",
+        "id": "me01-117",
+        "img": "https://assets.tcgdex.net/en/me/me01/117/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 7,
+        "nome": "Basic Grass Energy",
+        "colecao": "MEE",
+        "numero": "9",
+        "categoria": "Energia",
+        "id": "mee-009",
+        "basica": true
+      },
+      {
+        "qtd": 1,
+        "nome": "Capture Energy",
+        "colecao": "RCL",
+        "numero": "171",
+        "categoria": "Energia",
+        "id": "swsh2-171",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/171/low.webp"
+      },
+      {
+        "qtd": 1,
+        "nome": "Counter Energy",
+        "colecao": "CIN",
+        "numero": "100",
+        "categoria": "Energia",
+        "id": "sm4-100",
+        "img": "https://assets.tcgdex.net/en/sm/sm4/100/low.webp"
+      }
+    ],
+    "atualizado_em": "2026-11-29"
   }
 ]
