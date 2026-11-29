@@ -292,3 +292,18 @@ test("decks comunitários: id igual ao do painel, só válidos e com cartas, ord
   assert.strictEqual(site("decksComunitarios().length"), 0);
   site(`DADOS["decks-comunitarios"] = []`);
 });
+
+test("reserva da Limitless: sigla e número do TCG Live, válida e com imagem grande", () => {
+  const base = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/";
+  assert.strictEqual(site(`imgLimitlessCarta("POR", "42")`), `${base}POR/POR_042_R_EN_SM.png`);
+  assert.strictEqual(site(`imgLimitlessCarta("mee", "6")`), `${base}MEE/MEE_006_R_EN_SM.png`);
+  assert.strictEqual(site(`imgLimitlessCarta("MEG", "131")`), `${base}MEG/MEG_131_R_EN_SM.png`);
+  assert.strictEqual(site(`imgLimitlessCarta("", "42")`), "");
+  assert.strictEqual(site(`imgLimitlessCarta("PO/R", "42")`), "");
+  assert.strictEqual(site(`imgLimitlessCarta("POR", "4\\"2")`), "");
+  assert.strictEqual(site(`cartaImgGrande("${base}POR/POR_042_R_EN_SM.png")`), `${base}POR/POR_042_R_EN_LG.png`);
+  const r = JSON.parse(site(`JSON.stringify(reservasCarta({ id: "me03-042", colecao: "POR", numero: "42" }, ""))`));
+  assert.deepStrictEqual(r, [`${base}POR/POR_042_R_EN_SM.png`, "https://images.pokemontcg.io/me3/42.png"]);
+  const RC = require("../regras-cartas.js");
+  assert.ok(RC.CARTA_IMG_VALIDA.test(r[0]));
+});

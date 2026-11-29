@@ -16,7 +16,7 @@
 
   /* Imagem de carta aceita: TCGdex (en ou pt, qualidade baixa em webp). Listas antigas (até 03/11/2026) usavam o pokemontcg.io.
      Igual à de assets/js/data.js (o teste site-dados.test.js confere). */
-  const CARTA_IMG_VALIDA = /^https:\/\/(?:assets\.tcgdex\.net\/(?:en|pt)\/[a-z0-9]+\/[a-z0-9]+(?:\.[0-9]+[a-z]*)?\/[A-Za-z0-9]+\/low\.webp|images\.pokemontcg\.io\/[a-z][a-z0-9.-]*\/[A-Za-z0-9-]+\.png)$/;
+  const CARTA_IMG_VALIDA = /^https:\/\/(?:assets\.tcgdex\.net\/(?:en|pt)\/[a-z0-9]+\/[a-z0-9]+(?:\.[0-9]+[a-z]*)?\/[A-Za-z0-9]+\/low\.webp|images\.pokemontcg\.io\/[a-z][a-z0-9.-]*\/[A-Za-z0-9-]+\.png|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/[A-Z0-9]{2,6}\/[A-Z0-9]{2,6}_[A-Za-z0-9]{1,8}_R_EN_(?:SM|LG)\.png)$/;
   const IMG_TCGDEX = /^https:\/\/assets\.tcgdex\.net\//;
   const SET_ID = /^[a-z0-9]+(?:\.[0-9]+[a-z]*)?$/;
   const ID_CARTA = /^[a-z0-9]+(?:\.[0-9]+[a-z]*)?-[A-Za-z0-9]+$/;

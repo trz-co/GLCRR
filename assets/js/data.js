@@ -67,7 +67,7 @@ const DECKLIST_VALIDA = /^assets\/img\/decklists\/[a-z0-9-]+\.(png|jpg|jpeg|webp
 /* Imagem de carta da lista montada no painel: servidor de imagens da TCGdex (en ou pt).
    Listas montadas até 03/11/2026 usavam o pokemontcg.io e continuam aceitas até serem salvas de novo no painel.
    É a mesma regra de admin/regras-cartas.js (o teste site-dados.test.js confere). */
-const CARTA_IMG_VALIDA = /^https:\/\/(?:assets\.tcgdex\.net\/(?:en|pt)\/[a-z0-9]+\/[a-z0-9]+(?:\.[0-9]+[a-z]*)?\/[A-Za-z0-9]+\/low\.webp|images\.pokemontcg\.io\/[a-z][a-z0-9.-]*\/[A-Za-z0-9-]+\.png)$/;
+const CARTA_IMG_VALIDA = /^https:\/\/(?:assets\.tcgdex\.net\/(?:en|pt)\/[a-z0-9]+\/[a-z0-9]+(?:\.[0-9]+[a-z]*)?\/[A-Za-z0-9]+\/low\.webp|images\.pokemontcg\.io\/[a-z][a-z0-9.-]*\/[A-Za-z0-9-]+\.png|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/[A-Z0-9]{2,6}\/[A-Z0-9]{2,6}_[A-Za-z0-9]{1,8}_R_EN_(?:SM|LG)\.png)$/;
 /* Imagem de reserva da carta, quando a TCGdex não tem a imagem: a mesma carta no servidor de imagens do pokemontcg.io,
    pelo id da TCGdex. Os códigos das coleções diferem: sv01 → sv1, sv06.5 → sv6pt5, swsh4.5sv → swsh45sv, sm3.5 → sm35,
    swsh12.5 → swsh12pt5, sv10.5b → zsv10pt5. Número sem zero à esquerda. Pode não existir: a página tenta e, se falhar, mostra o nome. */
@@ -83,8 +83,22 @@ function imgReservaCarta(id) {
   const url = `https://images.pokemontcg.io/${set}/${numero}.png`;
   return CARTA_IMG_VALIDA.test(url) ? url : "";
 }
+/* Segunda reserva: a imagem da Limitless (CDN), pela sigla oficial da coleção e pelo número, como no TCG Live
+   (POR 42 → tpci/POR/POR_042_R_EN_SM.png). Cobre as coleções novas (Mega Evolution: MEG, POR, MEE...) que a TCGdex
+   e o pokemontcg.io ainda não têm. Endereço conferido em limitlesstcg.com em 29/11/2026. */
+function imgLimitlessCarta(colecao, numero) {
+  const sigla = String(colecao || "").toUpperCase(), num = String(numero || "");
+  if (!/^[A-Z0-9]{2,6}$/.test(sigla) || !/^[A-Za-z0-9]{1,8}$/.test(num)) return "";
+  const n = /^\d+$/.test(num) ? String(Number(num)).padStart(3, "0") : num.toUpperCase();
+  const url = `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/${sigla}/${sigla}_${n}_R_EN_SM.png`;
+  return CARTA_IMG_VALIDA.test(url) ? url : "";
+}
+/* Imagens de reserva de uma carta, na ordem de tentativa (sem repetir a principal) */
+const reservasCarta = (c, principal) => [imgLimitlessCarta(c.colecao, c.numero), imgReservaCarta(c.id)]
+  .filter((u, i, a) => u && u !== principal && a.indexOf(u) === i);
 /* Imagem grande da mesma carta (para abrir em tamanho real) */
-const cartaImgGrande = url => /assets\.tcgdex\.net/.test(url) ? url.replace(/\/low\.webp$/, "/high.webp") : url.replace(/\.png$/, "_hires.png");
+const cartaImgGrande = url => /assets\.tcgdex\.net/.test(url) ? url.replace(/\/low\.webp$/, "/high.webp")
+  : /_R_EN_SM\.png$/.test(url) ? url.replace(/_SM\.png$/, "_LG.png") : url.replace(/\.png$/, "_hires.png");
 /* Logos dos patrocinadores: enviadas por PR (não passam pelo painel) */
 const LOGO_PATROCINADOR_VALIDA = /^assets\/img\/patrocinadores\/[a-z0-9-]+\.(png|webp|jpg|svg)$/;
 

@@ -185,12 +185,13 @@
 
   /* ---------- Tela ---------- */
 
-  /* Imagem da carta: a da TCGdex; sem ela, a reserva do pokemontcg.io pelo id (imgReservaCarta, em data.js) */
-  const imgCarta = (url, classe, indice, id) => {
-    const reserva = imgReservaCarta(id);
-    const src = R.CARTA_IMG_VALIDA.test(url || "") ? url : reserva;
+  /* Imagem da carta: a da TCGdex; sem ela, as reservas Limitless e pokemontcg.io (reservasCarta, em data.js) */
+  const imgCarta = (carta, classe, indice) => {
+    const principal = R.CARTA_IMG_VALIDA.test(carta.img || "") ? carta.img : "";
+    const reservas = reservasCarta(carta, principal);
+    const src = principal || reservas.shift() || "";
     return src ? `<img class="${classe}" src="${esc(src)}" alt="" loading="lazy" decoding="async"${indice != null ? ` data-carta="${indice}"` : ""}` +
-      `${reserva && reserva !== src ? ` data-alt="${esc(reserva)}"` : ""}>` : `<span class="${classe} adm-carta-sem"></span>`;
+      `${reservas.length ? ` data-alt="${esc(reservas.join(" "))}"` : ""}>` : `<span class="${classe} adm-carta-sem"></span>`;
   };
   /* A imagem existe? (carrega fora da página; sem handler inline, então vale a CSP) */
   const imagemExiste = url => new Promise(ok => {
@@ -302,7 +303,7 @@
         const soma = doGrupo.reduce((s, [c]) => s + c.qtd, 0);
         return `<h5>${esc(cat)} <span>${soma}</span></h5><ul class="adm-cartas">${doGrupo.map(([c, i]) => `
           <li class="adm-carta">
-            ${imgCarta(c.img, "adm-carta-mini", i, c.id)}
+            ${imgCarta(c, "adm-carta-mini", i)}
             <span class="adm-carta-nome"><b>${esc(c.nome)}</b><small>${esc(codigo(c))}</small></span>
             <span class="adm-carta-qtd">
               <button class="btn btn-line" type="button" data-menos="${i}" aria-label="Tirar uma ${esc(c.nome)}">−</button>
@@ -336,7 +337,7 @@
         const local = `${R.setDoId(r.id).toUpperCase()} ${r.localId}`;
         const outroNome = r.nome_en && r.nome_en !== r.nome ? r.nome_en : "";
         return `<li><button type="button" class="adm-res" data-i="${i}" aria-label="Incluir ${esc(r.nome)}${outroNome ? ` (${esc(outroNome)})` : ""}, ${esc(local)}">
-          ${imgCarta(r.img, "adm-res-img", null, r.id)}
+          ${imgCarta(r, "adm-res-img", null)}
           <span class="adm-res-nome">${esc(r.nome)}</span>
           <small>${esc([outroNome, local].filter(Boolean).join(" · "))}</small>
           <span class="adm-res-qtd" hidden></span>
@@ -491,15 +492,15 @@
     el.addEventListener("error", e => {
       const img = e.target;
       if (!(img instanceof HTMLImageElement)) return;
-      /* Ordem: TCGdex no outro idioma, reserva do pokemontcg.io, nome */
+      /* Ordem: TCGdex no outro idioma, reservas (Limitless, pokemontcg.io), nome */
       if (/assets\.tcgdex\.net\/(en|pt)\//.test(img.src) && !img.dataset.trocou) {
         img.dataset.trocou = "1";
         img.src = img.src.includes("/en/") ? img.src.replace("/en/", "/pt/") : img.src.replace("/pt/", "/en/");
         return;
       }
       if (img.dataset.alt) {
-        const alt = img.dataset.alt;
-        delete img.dataset.alt;
+        const [alt, ...resto] = img.dataset.alt.split(" ");
+        if (resto.length) img.dataset.alt = resto.join(" "); else delete img.dataset.alt;
         img.src = alt;
         /* A TCGdex não tem a imagem gravada: procura outra dela ou tira o endereço quebrado (a reserva vem pelo id) */
         if (img.dataset.carta != null) corrigirImagem(cartas[Number(img.dataset.carta)]);
