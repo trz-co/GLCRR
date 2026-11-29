@@ -1,6 +1,6 @@
 # Estrutura do site — Liga GLC Roraima (v2)
 
-Atualizado em 02/11/2026 (rev. 12: patrocinadores no Início).
+Atualizado em 28/11/2026 (rev. 13: decks comunitários na aba Decks).
 
 Site estático (HTML, CSS e JS puros) publicado no GitHub Pages. É uma página única: cada seção é uma âncora em `index.html` e a troca entre seções desliza na ordem do menu.
 
@@ -12,6 +12,7 @@ Site estático (HTML, CSS e JS puros) publicado no GitHub Pages. É uma página 
 | `#calendario` | Próximos eventos e eventos realizados | `eventos.json` |
 | `#ranking` | Pontuação (vitória 3, empate 1, derrota 0) por jogador e tipo do deck e 1º lugares por jogador, com filtros de período e tipo de evento (`rankingPontos`, `titulosPorJogador`) | `resultados.json`, `eventos.json`, `jogadores.json`, `config.json` |
 | `#decks` | Nesta ordem: melhores colocações (Top 3 de todos os eventos, com a decklist), estatísticas por tipo do deck (uso, % do total, jogadores, V-D-E, % de vitórias, Top 3, 1º lugar) e cartas mais usadas, com filtro de período (tudo, 3, 6 e 12 meses, ano) e de tipo | `resultados.json`, `decklists.json`, `eventos.json`, `jogadores.json` |
+| `#decks/comunitarios` | Decks comunitários: listas montadas pela comunidade, fora dos torneios, com filtro de tipo; cada deck abre no pop-up com as cartas e o texto "Como jogar" | `decks-comunitarios.json`, `jogadores.json` |
 | `#regras` | Resumo do GLC, regras locais e banlist | `banlist.json` |
 | `#jogadores` | Cartões dos jogadores com totais | `jogadores.json`, `resultados.json` |
 | `#jogadores/<id>` | Perfil: totais, histórico de eventos, colocação, V-D-E e decklist do Top 3 | `jogadores.json`, `resultados.json`, `decklists.json`, `eventos.json` |
@@ -26,6 +27,15 @@ A aba `#decks` tem dois blocos, sob um filtro de período (chips `data-filtro="p
 - **Melhores colocações:** `decksTop3()` lista o Top 3 de todos os eventos (reaproveita `decklistTop3()`: quem ainda não tem decklist aparece com "Em breve" e a reserva), com "1º de N" e o V-D-E. Os cartões reaproveitam o estilo `.podio` do pop-up e o botão abre o mesmo pop-up de decklist. O filtro de tipo (`data-filtro="tipo"`) vale só para esta lista; o de período, para as duas.
 
 Os filtros não mudam a rota (`aplicarFiltroDecks()` em `main.js`), para não disparar o slide. As decklists continuam também no pop-up de resultados do evento e no perfil. Nada muda no painel.
+
+## Decks comunitários
+
+No topo da aba Decks, dois botões (`abasDecks()` em `main.js`): "Top 3" (`#decks`, o conteúdo descrito acima) e "Comunitários" (`#decks/comunitarios`). São links de rota (o endereço pode ser compartilhado); o menu do cabeçalho continua com 6 itens.
+
+- Dados em `data/decks-comunitarios.json`: lista de `{ id, nome, tipo_pokemon, autor (id de jogador, opcional), resumo (texto "Como jogar", opcional), cartas (mesmo formato da lista montada da decklist), atualizado_em }`. Carregado com os demais JSON: se faltar ou tiver erro de sintaxe, o site inteiro não carrega.
+- `decksComunitarios()` e `deckComunitarioPorId()` em `data.js`: só entram decks com `id` no formato `DECK_COMUNITARIO_ID` (igual ao do painel, em `admin/regras-decks.js`; o teste `site-dados.test.js` confere), nome e pelo menos uma carta. Ordem: tipo do deck e nome.
+- Página: `decksComunitariosPagina()` em `main.js`, um cartão por deck (reaproveita `.podio`), filtro de tipo (`data-filtro="cm-tipo"`, `aplicarFiltroComunitarios()`, sem mudar a rota). O botão "Ver lista" abre o pop-up `htmlDeckComunitario()`: a grade de cartas de `htmlCartas()` (com "Copiar para o TCG Live") e, abaixo, "Como jogar", com o texto escapado e um parágrafo por bloco separado por linha em branco. O autor aparece só pelo apelido, com link para o perfil.
+- Cadastro no painel: tela "Decks comunitários" (`admin/tela-decks.js`, rotas `#decks`, `#decks/novo`, `#decks/<id>`), com o montador de decklist (`EditorCartas`), que pode partir de uma lista montada do Top 3 de qualquer evento. Regras em `admin/regras-decks.js` (testes em `admin/testes/regras-decks.test.js`). O texto "Como jogar" é escrito pela comunidade.
 
 ## Pop-up de resultados
 

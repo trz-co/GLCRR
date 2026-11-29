@@ -18,7 +18,8 @@
     { id: "jogadores", nome: "Jogadores" },
     { id: "eventos", nome: "Eventos" },
     { id: "resultados", nome: "Resultados" },
-    { id: "suico", nome: "Torneio suíço", etapa: 5 }
+    { id: "suico", nome: "Torneio suíço", etapa: 5 },
+    { id: "decks", nome: "Decks comunitários" }
   ];
 
   const logoImg = document.querySelector(".logo img");

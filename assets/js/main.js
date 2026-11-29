@@ -1,6 +1,6 @@
 /* Liga GLC Roraima — navegação, páginas, e pop-up de resultados.
    Site de uma página (SPA) com rotas por âncora:
-   #inicio, #calendario, #ranking, #decks, #regras, #jogadores e #jogadores/<id> (perfil).
+   #inicio, #calendario, #ranking, #decks, #decks/comunitarios, #regras, #jogadores e #jogadores/<id> (perfil).
    Ao trocar de rota, a página desliza na direção da ordem do menu. */
 
 const MENU = [
@@ -169,13 +169,15 @@ const PAGES = {
       <div class="ranking-conteudo">${htmlRanking("", temporada, "")}</div>`);
   },
 
-  /* Aba Decks: estatísticas por tipo do deck e melhores colocações (Top 3 de todos os eventos).
+  /* Aba Decks, com dois botões no topo: "Top 3" (#decks) e "Comunitários" (#decks/comunitarios).
+     Top 3: melhores colocações (Top 3 de todos os eventos), estatísticas por tipo do deck e cartas mais usadas.
      Filtros: período (tudo, 3, 6 ou 12 meses, ano), que vale para a página toda, e tipo, que vale para a lista.
      Trocar o filtro não muda a rota, para não disparar o slide (aplicarFiltroDecks). */
-  decks() {
+  decks(sub) {
+    if (sub === "comunitarios") return decksComunitariosPagina();
     const itens = decksTop3();
     if (!itens.length) {
-      return interna(`<div><span class="eyebrow">Tipos e listas</span><h1>Decks</h1></div>
+      return interna(`${abasDecks("")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks</h1></div>
         ${vazio("Nenhum resultado publicado ainda.", "As estatísticas e as listas do Top 3 aparecem aqui depois que os resultados de cada evento forem publicados.")}`);
     }
     const chip = (grupo, valor, rotulo, ativo) => `<button type="button" class="chip-filtro" data-filtro="${grupo}" data-valor="${esc(valor)}" aria-pressed="${ativo}">${rotulo}</button>`;
@@ -198,7 +200,7 @@ const PAGES = {
         <span class="acoes"><button type="button" class="btn ${d.reserva ? "btn-line" : "btn-ouro"} btn-sm" data-decklist="${esc(ev.id)}|${esc(c.jogador_id)}">${d.reserva ? "Em breve" : "Decklist"}</button></span>
       </li>`;
     }).join("");
-    return interna(`<div><span class="eyebrow">Tipos e listas</span><h1>Decks</h1></div>
+    return interna(`${abasDecks("")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks <small>Top 3</small></h1></div>
       <div class="filtros" role="group" aria-label="Período">${periodos.map(([v, r], i) => chip("periodo", v, esc(r), i === 0)).join("")}</div>
       <section class="decks-sec" aria-labelledby="col-titulo">
         <h2 id="col-titulo">Melhores colocações</h2>
@@ -254,6 +256,42 @@ const PAGES = {
     return id ? perfilJogador(id) : listaJogadores();
   }
 };
+
+/* Botões do topo da aba Decks: Top 3 dos eventos ou decks comunitários (sub-rota, para o link poder ser compartilhado) */
+function abasDecks(ativa) {
+  const aba = (sub, icone, rotulo) => `<a class="decks-aba" href="#decks${sub ? `/${sub}` : ""}"${ativa === sub ? ` aria-current="page"` : ""}>${icone}${rotulo}</a>`;
+  return `<nav class="decks-abas" aria-label="Listas de decks">${aba("", ICONES.ranking, "Top 3")}${aba("comunitarios", ICONES.jogadores, "Comunitários")}</nav>`;
+}
+
+/* Decks comunitários: listas montadas pela comunidade (data/decks-comunitarios.json, cadastradas no painel).
+   Um cartão por deck; o botão abre o pop-up com as cartas e o texto "Como jogar". Filtro de tipo sem mudar a rota. */
+function decksComunitariosPagina() {
+  const topo = `${abasDecks("comunitarios")}<div><span class="eyebrow">Tipos e listas</span><h1>Decks <small>Comunitários</small></h1></div>`;
+  const decks = decksComunitarios();
+  if (!decks.length) {
+    return interna(`${topo}${vazio("Nenhum deck comunitário ainda.", "As listas da comunidade aparecem aqui assim que forem cadastradas.")}`);
+  }
+  const tipos = [...new Set(decks.map(d => d.tipo_pokemon).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const chip = (valor, rotulo, ativo) => `<button type="button" class="chip-filtro" data-filtro="cm-tipo" data-valor="${esc(valor)}" aria-pressed="${ativo}">${rotulo}</button>`;
+  const filtro = tipos.length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por tipo do deck">${chip("", "Todos", true)}${tipos.map(t =>
+    chip(slugTipo(t), `${TIPOS_COM_ICONE.includes(slugTipo(t)) ? `<img src="assets/img/tipos/${slugTipo(t)}.png" alt="" width="18" height="18">` : ""}${esc(t)}`, false)).join("")}</div>` : "";
+  const cartoes = decks.map(d => {
+    const autor = jogadorPorId(d.autor);
+    const n = cartasDe(d).reduce((s, c) => s + Number(c.qtd), 0);
+    const s = slugTipo(d.tipo_pokemon);
+    return `<li class="deck-card" data-tipo="${esc(s)}">
+      <span class="pos cm-ic" aria-hidden="true">${TIPOS_COM_ICONE.includes(s) ? `<img src="assets/img/tipos/${s}.png" alt="" width="28" height="28">` : inicial(d.nome)}</span>
+      <span class="quem"><span class="quem-nome"><b>${esc(d.nome)}</b></span>
+        <small>${[d.tipo_pokemon, autor ? `por ${autor.apelido}` : "", `${n} ${n === 1 ? "carta" : "cartas"}`].filter(Boolean).map(esc).join(" · ")}</small></span>
+      <span class="acoes"><button type="button" class="btn btn-ouro btn-sm" data-comunitario="${esc(d.id)}">Ver lista</button></span>
+    </li>`;
+  }).join("");
+  return interna(`${topo}
+    <p class="lead">Listas montadas pela comunidade para jogar no GLC. Toque em um deck para ver as cartas e como ele joga.</p>
+    ${filtro}
+    <ol class="podio decks">${cartoes}</ol>
+    <div class="empty decks-vazio" hidden><b>Nenhum deck com esse filtro.</b><span>Escolha outro tipo.</span></div>`);
+}
 
 function listaJogadores() {
   const lista = [...DADOS.jogadores].sort((a, b) => a.apelido.localeCompare(b.apelido, "pt-BR"));
@@ -419,6 +457,36 @@ function htmlDecklist(eventoId, jogadorId, veioDaLista) {
     <a class="btn btn-line btn-sm" href="${linkPerfil(jogadorId)}">Ver perfil de ${esc(nome)}</a>`;
 }
 
+/* Pop-up do deck comunitário: cartas (mesma grade da decklist) e, abaixo, o texto "Como jogar" escrito pela comunidade.
+   O texto vai escapado, com um parágrafo por bloco separado por linha em branco. */
+function htmlDeckComunitario(id) {
+  const d = deckComunitarioPorId(id);
+  if (!d) return vazio("Deck não encontrado.", "");
+  const autor = jogadorPorId(d.autor);
+  const resumo = String(d.resumo || "").trim();
+  const paragrafos = resumo.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  return `<div><span class="eyebrow">Deck comunitário</span><h2 id="modal-titulo">${esc(d.nome)}</h2>
+      ${autor || DATA_ISO.test(d.atualizado_em || "") ? `<p class="lead">${[autor ? `Por <a href="${linkPerfil(autor.id)}">${esc(autor.apelido)}</a>` : "",
+        DATA_ISO.test(d.atualizado_em || "") ? `Atualizado em ${dataBR(d.atualizado_em)}` : ""].filter(Boolean).join(" · ")}</p>` : ""}
+      ${d.tipo_pokemon ? `<p class="tipo-linha">${htmlTipo(d.tipo_pokemon, { comTexto: true })}</p>` : ""}</div>
+    ${htmlCartas(cartasDe(d))}
+    ${paragrafos.length ? `<section class="deck-resumo" aria-labelledby="resumo-titulo"><h3 id="resumo-titulo">Como jogar</h3>
+      ${paragrafos.map(p => `<p>${esc(p)}</p>`).join("")}</section>` : ""}`;
+}
+
+/* Filtro de tipo dos decks comunitários (só esconde cartões; não muda a rota) */
+function aplicarFiltroComunitarios(chip) {
+  const pagina = chip.closest(".page");
+  pagina.querySelectorAll('[data-filtro="cm-tipo"]').forEach(b => b.setAttribute("aria-pressed", String(b === chip)));
+  const tipo = chip.dataset.valor;
+  let visiveis = 0;
+  pagina.querySelectorAll(".deck-card").forEach(li => {
+    li.hidden = !!tipo && li.dataset.tipo !== tipo;
+    if (!li.hidden) visiveis++;
+  });
+  pagina.querySelector(".decks-vazio").hidden = visiveis > 0;
+}
+
 /* Tabela de estatísticas por tipo do deck no período escolhido (só números, sem interpretação) */
 const pct = x => x == null ? "—" : `${(x * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 const qtd = (n, um, varios) => `<b>${n}</b> ${n === 1 ? um : varios}`;
@@ -505,10 +573,16 @@ function aplicarFiltroDecks(chip) {
   pagina.querySelector(".decks-vazio").hidden = visiveis > 0;
 }
 
-/* Cliques em botões de resultado/decklist, filtros das abas Ranking e Decks e fechamento do pop-up */
+/* Cliques em botões de resultado/decklist/deck comunitário, filtros das abas Ranking e Decks e fechamento do pop-up */
 document.addEventListener("click", e => {
   const filtro = e.target.closest("[data-filtro]");
-  if (filtro) { (filtro.dataset.filtro.startsWith("rk-") ? aplicarFiltroRanking : aplicarFiltroDecks)(filtro); return; }
+  if (filtro) {
+    const grupo = filtro.dataset.filtro;
+    (grupo.startsWith("rk-") ? aplicarFiltroRanking : grupo.startsWith("cm-") ? aplicarFiltroComunitarios : aplicarFiltroDecks)(filtro);
+    return;
+  }
+  const comunitario = e.target.closest("[data-comunitario]");
+  if (comunitario) { abrirModal(htmlDeckComunitario(comunitario.dataset.comunitario)); return; }
   const copiar = e.target.closest("[data-copiar]");
   if (copiar) { copiarLista(copiar); return; }
   const alvo = e.target.closest("[data-resultados],[data-decklist],[data-fechar]");
@@ -605,7 +679,8 @@ function render() {
   moverInd(linkAtivo());
   if (rota.sec !== "inicio") linkAtivo()?.scrollIntoView({ inline: "center", block: "nearest" });
   const nomeSec = MENU.find(m => m[0] === rota.sec)[1];
-  const titulo = rota.sec === "jogadores" && rota.sub ? apelidoDe(rota.sub) : nomeSec;
+  const titulo = rota.sec === "jogadores" && rota.sub ? apelidoDe(rota.sub)
+    : rota.sec === "decks" && rota.sub === "comunitarios" ? "Decks comunitários" : nomeSec;
   document.title = rota.sec === "inicio" ? "Liga GLC Roraima" : `${titulo} | Liga GLC Roraima`;
 
   const novo = document.createElement("div");

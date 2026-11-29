@@ -228,7 +228,7 @@
       </div>
       <p class="adm-msg" data-msg="lista" role="status" aria-live="polite"></p>
       ${anteriores.length ? `<div class="adm-montar-anteriores">
-        <p class="adm-nota">Partir de uma lista anterior do jogador (substitui a lista atual; depois é só ajustar o que mudou):</p>
+        <p class="adm-nota">${esc(opcoes.textoAnteriores || "Partir de uma lista anterior do jogador")} (substitui a lista atual; depois é só ajustar o que mudou):</p>
         <div class="adm-acoes">${anteriores.map((a, i) => `<button class="btn btn-line btn-sm" type="button" data-anterior="${i}">${esc(a.nome)}${a.data ? ` · ${esc(dataBR(a.data))}` : ""} (${R.total(a.cartas)} cartas)</button>`).join("")}</div>
         <p class="adm-msg" data-msg="anterior" role="status" aria-live="polite"></p>
       </div>` : ""}

@@ -1,7 +1,7 @@
 /* Liga GLC Roraima — carregamento dos dados e utilitários compartilhados.
    Todo dado que muda vem de data/*.json. O HTML não tem dado fixo. */
 
-const ARQUIVOS_DADOS = ["config", "eventos", "resultados", "jogadores", "decklists", "banlist", "patrocinadores"];
+const ARQUIVOS_DADOS = ["config", "eventos", "resultados", "jogadores", "decklists", "banlist", "patrocinadores", "decks-comunitarios"];
 
 const DADOS = {
   config: {},
@@ -10,7 +10,8 @@ const DADOS = {
   jogadores: [],
   decklists: [],
   banlist: { atualizado_em: "", fonte: "", cartas: [] },
-  patrocinadores: []
+  patrocinadores: [],
+  "decks-comunitarios": []
 };
 
 async function carregarDados() {
@@ -363,6 +364,18 @@ function titulosPorJogador(tipoEvento, inicio, fim) {
       .sort((a, b) => (!a.tipo) - (!b.tipo) || b.n - a.n || a.tipo.localeCompare(b.tipo, "pt-BR"))
   })).sort((a, b) => b.total - a.total || nomeOrdem(apelidoDe(a.jogador_id)).localeCompare(nomeOrdem(apelidoDe(b.jogador_id)), "pt-BR"));
 }
+
+/* Decks comunitários (data/decks-comunitarios.json, cadastrados no painel): listas montadas pela comunidade,
+   fora dos torneios. Só entram os que têm id no formato do painel, nome e pelo menos uma carta.
+   Ordem: tipo do deck (sem tipo no fim) e nome. */
+const DECK_COMUNITARIO_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function decksComunitarios() {
+  const lista = Array.isArray(DADOS["decks-comunitarios"]) ? DADOS["decks-comunitarios"] : [];
+  return lista.filter(d => d && DECK_COMUNITARIO_ID.test(d.id || "") && String(d.nome || "").trim() && cartasDe(d).length)
+    .sort((a, b) => (!a.tipo_pokemon) - (!b.tipo_pokemon) || String(a.tipo_pokemon || "").localeCompare(String(b.tipo_pokemon || ""), "pt-BR")
+      || nomeOrdem(a.nome).localeCompare(nomeOrdem(b.nome), "pt-BR"));
+}
+const deckComunitarioPorId = id => decksComunitarios().find(d => d.id === id);
 
 function eventosSeparados() {
   const hoje = hojeBV();
