@@ -270,3 +270,25 @@ test("ranking: vitória 3, empate 1, derrota 0; uma linha por jogador e tipo; fi
   assert.deepStrictEqual(tit, [{ jogador_id: "ana", total: 3, tipos: [{ tipo: "Psíquico", n: 2 }, { tipo: "Fogo", n: 1 }] }]);
   assert.deepStrictEqual(JSON.parse(site(`JSON.stringify(titulosPorJogador("Amistoso", "2026-03-01", "2026-12-31"))`)), []);
 });
+
+test("decks comunitários: id igual ao do painel, só válidos e com cartas, ordem por tipo e nome", () => {
+  const RD = require("../regras-decks.js");
+  assert.strictEqual(site("DECK_COMUNITARIO_ID.source"), RD.DECK_COMUNITARIO_ID.source);
+  const carta = [{ qtd: 1, nome: "Duskull", categoria: "Pokémon" }];
+  ctx.__dc = [
+    { id: "b-psiquico", nome: "B Psíquico", tipo_pokemon: "Psíquico", cartas: carta },
+    { id: "sem-tipo", nome: "Sem tipo", cartas: carta },
+    { id: "a-psiquico", nome: "A Psíquico", tipo_pokemon: "Psíquico", cartas: carta },
+    { id: "fogo", nome: "Fogo", tipo_pokemon: "Fogo", cartas: carta },
+    { id: "sem-cartas", nome: "Vazio", tipo_pokemon: "Fogo", cartas: [] },
+    { id: "Id Ruim\"><img>", nome: "X", tipo_pokemon: "Fogo", cartas: carta },
+    { id: "sem-nome", nome: " ", cartas: carta }
+  ];
+  site(`DADOS["decks-comunitarios"] = __dc`);
+  assert.deepStrictEqual(JSON.parse(site("JSON.stringify(decksComunitarios().map(d => d.id))")), ["fogo", "a-psiquico", "b-psiquico", "sem-tipo"]);
+  assert.strictEqual(site(`deckComunitarioPorId("fogo").nome`), "Fogo");
+  assert.strictEqual(site(`deckComunitarioPorId("sem-cartas")`), undefined);
+  site(`DADOS["decks-comunitarios"] = null`);
+  assert.strictEqual(site("decksComunitarios().length"), 0);
+  site(`DADOS["decks-comunitarios"] = []`);
+});
