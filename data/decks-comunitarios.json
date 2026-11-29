@@ -1,1 +1,566 @@
-[]
+[
+  {
+    "id": "okidogi-e-amigos",
+    "nome": "Okidogi e amigos",
+    "tipo_pokemon": "Lutador",
+    "autor": "kaio-macedo",
+    "cartas": [
+      {
+        "qtd": 1,
+        "nome": "Binacle",
+        "colecao": "POR",
+        "numero": "42",
+        "categoria": "Pokémon",
+        "id": "me03-042",
+        "img": "https://assets.tcgdex.net/en/me/me03/042/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Barbaracle",
+        "colecao": "POR",
+        "numero": "43",
+        "categoria": "Pokémon",
+        "id": "me03-043",
+        "img": "https://assets.tcgdex.net/en/me/me03/043/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Binacle"
+      },
+      {
+        "qtd": 1,
+        "nome": "Makuhita",
+        "colecao": "MEG",
+        "numero": "72",
+        "categoria": "Pokémon",
+        "id": "me01-072",
+        "img": "https://assets.tcgdex.net/en/me/me01/072/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hariyama",
+        "colecao": "MEG",
+        "numero": "73",
+        "categoria": "Pokémon",
+        "id": "me01-073",
+        "img": "https://assets.tcgdex.net/en/me/me01/073/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Makuhita"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lunatone",
+        "colecao": "MEG",
+        "numero": "74",
+        "categoria": "Pokémon",
+        "id": "me01-074",
+        "img": "https://assets.tcgdex.net/en/me/me01/074/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Solrock",
+        "colecao": "MEG",
+        "numero": "75",
+        "categoria": "Pokémon",
+        "id": "me01-075",
+        "img": "https://assets.tcgdex.net/en/me/me01/075/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Okidogi",
+        "colecao": "TWM",
+        "numero": "111",
+        "categoria": "Pokémon",
+        "id": "sv06-111",
+        "img": "https://assets.tcgdex.net/en/sv/sv06/111/low.webp",
+        "tipos": [
+          "Fighting"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Korrina",
+        "colecao": "FFI",
+        "numero": "95",
+        "categoria": "Treinador",
+        "id": "xy3-95",
+        "img": "https://assets.tcgdex.net/en/xy/xy3/95/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arven",
+        "colecao": "OBF",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv03-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv03/186/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Team Rocket's Petrel",
+        "colecao": "DRI",
+        "numero": "176",
+        "categoria": "Treinador",
+        "id": "sv10-176",
+        "img": "https://assets.tcgdex.net/en/sv/sv10/176/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Skyla",
+        "colecao": "RCL",
+        "numero": "166",
+        "categoria": "Treinador",
+        "id": "swsh2-166",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh2/166/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lillie's Determination",
+        "colecao": "MEG",
+        "numero": "119",
+        "categoria": "Treinador",
+        "id": "me01-119",
+        "img": "https://assets.tcgdex.net/en/me/me01/119/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hilda",
+        "colecao": "WHT",
+        "numero": "84",
+        "categoria": "Treinador",
+        "id": "sv10.5w-084",
+        "img": "https://assets.tcgdex.net/en/sv/sv10.5w/084/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma & Hala",
+        "colecao": "CEC",
+        "numero": "193",
+        "categoria": "Treinador",
+        "id": "sm12-193",
+        "img": "https://assets.tcgdex.net/en/sm/sm12/193/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma",
+        "colecao": "BUS",
+        "numero": "115",
+        "categoria": "Treinador",
+        "id": "sm3-115",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/115/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Klara",
+        "colecao": "CRE",
+        "numero": "145",
+        "categoria": "Treinador",
+        "id": "swsh6-145",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh6/145/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Tarragon",
+        "colecao": "POR",
+        "numero": "85",
+        "categoria": "Treinador",
+        "id": "me03-085",
+        "img": "https://assets.tcgdex.net/en/me/me03/085/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Boss's Orders",
+        "colecao": "MEG",
+        "numero": "114",
+        "categoria": "Treinador",
+        "id": "me01-114",
+        "img": "https://assets.tcgdex.net/en/me/me01/114/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Acerola",
+        "colecao": "BUS",
+        "numero": "112",
+        "categoria": "Treinador",
+        "id": "sm3-112",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/112/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Penny",
+        "colecao": "SVI",
+        "numero": "183",
+        "categoria": "Treinador",
+        "id": "sv01-183",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/183/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Quick Ball",
+        "colecao": "FST",
+        "numero": "237",
+        "categoria": "Treinador",
+        "id": "swsh8-237",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh8/237/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Nest Ball",
+        "colecao": "SVI",
+        "numero": "181",
+        "categoria": "Treinador",
+        "id": "sv01-181",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/181/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hisuian Heavy Ball",
+        "colecao": "ASR",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "swsh10-146",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh10/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Battle VIP Pass",
+        "colecao": "FST",
+        "numero": "225",
+        "categoria": "Treinador",
+        "id": "swsh8-225",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh8/225/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Trainers' Mail",
+        "colecao": "ROS",
+        "numero": "92",
+        "categoria": "Treinador",
+        "id": "xy6-92",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Pokégear 3.0",
+        "colecao": "SVI",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv01-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/186/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Ultra Ball",
+        "colecao": "MEG",
+        "numero": "131",
+        "categoria": "Treinador",
+        "id": "me01-131",
+        "img": "https://assets.tcgdex.net/en/me/me01/131/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Poké Pad",
+        "colecao": "POR",
+        "numero": "81",
+        "categoria": "Treinador",
+        "id": "me03-081",
+        "img": "https://assets.tcgdex.net/en/me/me03/081/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Energy Retrieval",
+        "colecao": "SVI",
+        "numero": "171",
+        "categoria": "Treinador",
+        "id": "sv01-171",
+        "img": "https://assets.tcgdex.net/en/sv/sv01/171/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Earthen Vessel",
+        "colecao": "PAR",
+        "numero": "163",
+        "categoria": "Treinador",
+        "id": "sv04-163",
+        "img": "https://assets.tcgdex.net/en/sv/sv04/163/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Professor's Letter",
+        "colecao": "BKT",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "xy8-146",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Fighting Gong",
+        "colecao": "MEG",
+        "numero": "116",
+        "categoria": "Treinador",
+        "id": "me01-116",
+        "img": "https://assets.tcgdex.net/en/me/me01/116/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "VS Seeker",
+        "colecao": "PHF",
+        "numero": "109",
+        "categoria": "Treinador",
+        "id": "xy4-109",
+        "img": "https://assets.tcgdex.net/en/xy/xy4/109/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Premium Power Pro",
+        "colecao": "MEG",
+        "numero": "124",
+        "categoria": "Treinador",
+        "id": "me01-124",
+        "img": "https://assets.tcgdex.net/en/me/me01/124/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Night Stretcher",
+        "colecao": "ASC",
+        "numero": "196",
+        "categoria": "Treinador",
+        "id": "me02.5-196",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/196/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rescue Stretcher",
+        "colecao": "GRI",
+        "numero": "130",
+        "categoria": "Treinador",
+        "id": "sm2-130",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/130/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Reset Stamp",
+        "colecao": "UNM",
+        "numero": "206",
+        "categoria": "Treinador",
+        "id": "sm11-206",
+        "img": "https://assets.tcgdex.net/en/sm/sm11/206/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Field Blower",
+        "colecao": "GRI",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "sm2-125",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Escape Rope",
+        "colecao": "BST",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "swsh5-125",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Scoop Up Net",
+        "colecao": "RCL",
+        "numero": "165",
+        "categoria": "Treinador",
+        "id": "swsh2-165",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Battle Compressor Team Flare Gear",
+        "colecao": "PHF",
+        "numero": "92",
+        "categoria": "Treinador",
+        "id": "xy4-92",
+        "img": "https://assets.tcgdex.net/en/xy/xy4/92/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Muscle Band",
+        "colecao": "XY",
+        "numero": "121",
+        "categoria": "Treinador",
+        "id": "xy1-121",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Air Balloon",
+        "colecao": "ASC",
+        "numero": "181",
+        "categoria": "Treinador",
+        "id": "me02.5-181",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/181/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Float Stone",
+        "colecao": "BKT",
+        "numero": "137",
+        "categoria": "Treinador",
+        "id": "xy8-137",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/137/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Fighting Fury Belt",
+        "colecao": "BKP",
+        "numero": "99",
+        "categoria": "Treinador",
+        "id": "xy9-99",
+        "img": "https://assets.tcgdex.net/en/xy/xy9/99/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Bravery Charm",
+        "colecao": "PAL",
+        "numero": "173",
+        "categoria": "Treinador",
+        "id": "sv02-173",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Town Store",
+        "colecao": "OBF",
+        "numero": "196",
+        "categoria": "Treinador",
+        "id": "sv03-196",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Brooklet Hill",
+        "colecao": "GRI",
+        "numero": "120",
+        "categoria": "Treinador",
+        "id": "sm2-120",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Artazon",
+        "colecao": "PAL",
+        "numero": "171",
+        "categoria": "Treinador",
+        "id": "sv02-171",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 6,
+        "nome": "Fighting Energy",
+        "colecao": "MEE",
+        "numero": "6",
+        "categoria": "Energia",
+        "id": "mee-006",
+        "basica": true
+      },
+      {
+        "qtd": 1,
+        "nome": "Aurora Energy",
+        "colecao": "SSH",
+        "numero": "186",
+        "categoria": "Energia",
+        "id": "swsh1-186"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rainbow Energy",
+        "colecao": "CES",
+        "numero": "151",
+        "categoria": "Energia",
+        "id": "sm7-151"
+      },
+      {
+        "qtd": 1,
+        "nome": "Unit Energy FightingDarknessFairy",
+        "colecao": "FLI",
+        "numero": "118",
+        "categoria": "Energia",
+        "id": "sm6-118"
+      },
+      {
+        "qtd": 1,
+        "nome": "Prism Energy",
+        "colecao": "ASC",
+        "numero": "216",
+        "categoria": "Energia",
+        "id": "me02.5-216"
+      },
+      {
+        "qtd": 1,
+        "nome": "Strong Energy",
+        "colecao": "FCO",
+        "numero": "115",
+        "categoria": "Energia",
+        "id": "xy10-115"
+      }
+    ],
+    "atualizado_em": "2026-11-28"
+  }
+]
