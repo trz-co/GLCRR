@@ -302,14 +302,13 @@ function decksComunitariosPagina() {
     chip(slugTipo(t), `${TIPOS_COM_ICONE.includes(slugTipo(t)) ? `<img src="assets/img/tipos/${slugTipo(t)}.png" alt="" width="18" height="18">` : ""}${esc(t)}`, false)).join("")}</div>` : "";
   const cartoes = decks.map(d => {
     const autor = jogadorPorId(d.autor);
-    const n = cartasDe(d).reduce((s, c) => s + Number(c.qtd), 0);
     const s = slugTipo(d.tipo_pokemon);
     const st = statusDeck(d);
     return `<li class="deck-card" data-tipo="${esc(s)}">
       <span class="pos cm-ic" aria-hidden="true">${TIPOS_COM_ICONE.includes(s) ? `<img src="assets/img/tipos/${s}.png" alt="" width="28" height="28">` : inicial(d.nome)}</span>
       <span class="quem"><span class="quem-nome"><b>${esc(d.nome)}</b></span>
         <span class="cm-status"><span class="pill ${st.reservado ? "reservado" : "abertas"}">${esc(st.texto)}</span></span>
-        <small>${[d.tipo_pokemon, autor ? `por ${autor.apelido}` : "", `${n} ${n === 1 ? "carta" : "cartas"}`].filter(Boolean).map(esc).join(" · ")}</small></span>
+        <small>${[d.tipo_pokemon, autor ? `por ${autor.apelido}` : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
       <span class="acoes"><button type="button" class="btn btn-ouro btn-sm" data-comunitario="${esc(d.id)}">Ver lista</button></span>
     </li>`;
   }).join("");
