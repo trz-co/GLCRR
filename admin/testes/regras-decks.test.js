@@ -48,3 +48,27 @@ test("listas dos eventos como ponto de partida", () => {
   const l = R.listasDosEventos(decklists, eventos, id => id.toUpperCase());
   assert.deepStrictEqual(l.map(x => x.nome), ["SAYMON · 2º Torneio", "ROSSO · 1º Torneio"]);
 });
+
+test("status do deck: reserva com data", () => {
+  const base = { nome: "Psíquico", tipo_pokemon: "Psíquico", cartas: CARTAS };
+  const ok = R.validarDeck({ ...base, status: "reservado", reservado_para: "2026-12-05" }, TIPOS, IDS, "2026-11-30");
+  assert.deepStrictEqual(ok.erros, {});
+  const reg = R.registroDeck("psiquico", ok.dados, "2026-11-30");
+  assert.deepStrictEqual(Object.keys(reg), ["id", "nome", "tipo_pokemon", "reservado_para", "cartas", "atualizado_em"]);
+  assert.strictEqual(reg.reservado_para, "2026-12-05");
+  /* hoje vale; data passada, vazia ou inexistente não */
+  assert.deepStrictEqual(R.validarDeck({ ...base, status: "reservado", reservado_para: "2026-11-30" }, TIPOS, IDS, "2026-11-30").erros, {});
+  ["2026-11-29", "", "2026-02-30", "05/12/2026"].forEach(data =>
+    assert.ok(R.validarDeck({ ...base, status: "reservado", reservado_para: data }, TIPOS, IDS, "2026-11-30").erros.reservado_para, data));
+  /* Disponível descarta a data */
+  const disp = R.validarDeck({ ...base, status: "disponivel", reservado_para: "2026-12-05" }, TIPOS, IDS, "2026-11-30");
+  assert.strictEqual("reservado_para" in R.registroDeck("psiquico", disp.dados, "2026-11-30"), false);
+});
+
+test("mesmoDeck pode ignorar só a reserva", () => {
+  const a = { id: "x", nome: "X", reservado_para: "2026-12-05", atualizado_em: "2026-11-01" };
+  const b = { id: "x", nome: "X", atualizado_em: "2026-11-30" };
+  assert.strictEqual(R.mesmoDeck(a, b), false);
+  assert.strictEqual(R.mesmoDeck(a, b, true), true);
+  assert.strictEqual(R.mesmoDeck(a, { ...b, nome: "Y" }, true), false);
+});

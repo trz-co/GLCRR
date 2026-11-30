@@ -307,3 +307,13 @@ test("reserva da Limitless: sigla e número do TCG Live, válida e com imagem gr
   const RC = require("../regras-cartas.js");
   assert.ok(RC.CARTA_IMG_VALIDA.test(r[0]));
 });
+
+test("statusDeck: reservado até a data, depois disponível", () => {
+  const st = (d, hoje) => JSON.parse(site(`JSON.stringify(statusDeck(${JSON.stringify(d)}, ${JSON.stringify(hoje)}))`));
+  assert.deepStrictEqual(st({ reservado_para: "2026-12-05" }, "2026-11-30"), { reservado: true, data: "2026-12-05", texto: "Reservado para 05/12" });
+  assert.strictEqual(st({ reservado_para: "2026-12-05" }, "2026-12-05").reservado, true);
+  assert.deepStrictEqual(st({ reservado_para: "2026-12-05" }, "2026-12-06"), { reservado: false, data: "", texto: "Disponível" });
+  assert.strictEqual(st({}, "2026-11-30").texto, "Disponível");
+  assert.strictEqual(st({ reservado_para: "<b>x</b>" }, "2026-11-30").texto, "Disponível");
+  assert.strictEqual(st(null, "2026-11-30").texto, "Disponível");
+});

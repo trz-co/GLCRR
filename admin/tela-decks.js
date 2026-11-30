@@ -64,9 +64,11 @@
       || String(a.nome).localeCompare(String(b.nome), "pt-BR"));
     caixa.innerHTML = decks.length ? `<ol class="podio adm-decks-com">${decks.map(k => {
       const n = RegrasCartas.total(RegrasCartas.sanitizarCartas(k.cartas));
+      const st = statusDeck(k);
       return `<li>
         <span class="pos cm-ic" aria-hidden="true">${iconeTipo(k.tipo_pokemon)}</span>
         <span class="quem"><b>${esc(k.nome)}</b>
+          <span class="cm-status"><span class="pill ${st.reservado ? "reservado" : "abertas"}">${esc(st.texto)}</span></span>
           <small>${[k.tipo_pokemon, k.autor ? `por ${apelido(k.autor)}` : "", `${n} cartas`, k.resumo ? "com texto" : "sem texto",
             k.atualizado_em ? `atualizado em ${dataBR(k.atualizado_em)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
         <span class="acoes"><a class="btn btn-line btn-sm" href="#decks/${encodeURIComponent(k.id)}">Editar</a></span>
@@ -103,6 +105,7 @@
     const jogadores = [...d.jogadores].sort((a, b) => a.apelido.localeCompare(b.apelido, "pt-BR"));
     const tipos = !atual || !atual.tipo_pokemon || d.tiposPokemon.includes(atual.tipo_pokemon) ? d.tiposPokemon : d.tiposPokemon.concat(atual.tipo_pokemon);
     const v = campo => esc(atual ? atual[campo] ?? "" : "");
+    const st = statusDeck(atual);
 
     const form = document.createElement("form");
     form.className = "adm-form";
@@ -132,6 +135,22 @@
             </select>
             <small>No site aparece só o apelido.</small>
             <small class="adm-erro" data-erro="autor"></small>
+          </label>
+        </div>
+        <div class="adm-linha adm-linha-meio">
+          <label class="campo">
+            <span>Status</span>
+            <select name="status">
+              <option value="disponivel" ${st.reservado ? "" : "selected"}>Disponível</option>
+              <option value="reservado" ${st.reservado ? "selected" : ""}>Reservado</option>
+            </select>
+            <small>Aparece no cartão do deck no site.</small>
+          </label>
+          <label class="campo" data-reserva ${st.reservado ? "" : "hidden"}>
+            <span>Reservado para *</span>
+            <input type="date" name="reservado_para" value="${esc(st.data)}" min="${esc(hojeBV())}">
+            <small>Depois dessa data, o site volta a mostrar Disponível.</small>
+            <small class="adm-erro" data-erro="reservado_para"></small>
           </label>
         </div>
         <label class="campo">
@@ -177,6 +196,11 @@
     }
     form.addEventListener("input", atualizarResumo);
     form.tipo_pokemon.addEventListener("change", () => { opcoesEditor.tipo = form.tipo_pokemon.value; });
+    form.status.addEventListener("change", () => {
+      const reservado = form.status.value === "reservado";
+      form.querySelector("[data-reserva]").hidden = !reservado;
+      if (reservado && !form.reservado_para.value) form.reservado_para.focus();
+    });
     form.addEventListener("submit", e => { e.preventDefault(); salvar(); });
     fim.querySelector("[data-acao=salvar]").addEventListener("click", salvar);
     atualizarResumo();
@@ -185,8 +209,8 @@
       form.querySelectorAll("[data-erro]").forEach(el => { el.textContent = ""; });
       form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
       const entrada = { nome: form.nome.value, tipo_pokemon: form.tipo_pokemon.value, autor: form.autor.value,
-        resumo: form.resumo.value, cartas: editor.valor() };
-      const { dados, erros } = R.validarDeck(entrada, tipos, d.jogadores.map(j => j.id));
+        resumo: form.resumo.value, status: form.status.value, reservado_para: form.reservado_para.value, cartas: editor.valor() };
+      const { dados, erros } = R.validarDeck(entrada, tipos, d.jogadores.map(j => j.id), hojeBV());
       const campos = Object.keys(erros);
       if (campos.length) {
         campos.forEach(c => {
@@ -199,8 +223,9 @@
         return;
       }
       const deckId = atual ? atual.id : R.idDeck(dados.nome, d.decks.map(k => k.id));
-      const registro = R.registroDeck(deckId, dados, hojeBV());
-      if (atual && R.mesmoDeck(atual, registro)) { mostrarMensagem(msgSalvar, "Nada mudou.", "ok"); return; }
+      /* Só o status mudou: mantém o "Atualizado em" (a data fala da lista de cartas) */
+      const registro = R.registroDeck(deckId, dados, atual && atual.atualizado_em && R.mesmoDeck(atual, R.registroDeck(deckId, dados, ""), true)
+        ? atual.atualizado_em : hojeBV());      if (atual && R.mesmoDeck(atual, registro)) { mostrarMensagem(msgSalvar, "Nada mudou.", "ok"); return; }
       const botao = fim.querySelector("[data-acao=salvar]");
       botao.disabled = true;
       mostrarMensagem(msgSalvar, "Gravando…");

@@ -391,6 +391,15 @@ function decksComunitarios() {
 }
 const deckComunitarioPorId = id => decksComunitarios().find(d => d.id === id);
 
+/* Status do deck comunitário: "reservado_para" (AAAA-MM-DD) de hoje em diante = Reservado para dd/mm;
+   sem data ou com a data já passada = Disponível (volta sozinho, sem precisar editar no painel) */
+function statusDeck(d, hoje) {
+  const h = DATA_ISO.test(hoje || "") ? hoje : hojeBV();
+  const data = d && DATA_ISO.test(d.reservado_para || "") ? d.reservado_para : "";
+  return data && data >= h ? { reservado: true, data, texto: `Reservado para ${dataBR(data).slice(0, 5)}` }
+    : { reservado: false, data: "", texto: "Disponível" };
+}
+
 function eventosSeparados() {
   const hoje = hojeBV();
   return {
