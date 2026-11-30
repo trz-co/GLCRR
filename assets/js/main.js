@@ -304,9 +304,11 @@ function decksComunitariosPagina() {
     const autor = jogadorPorId(d.autor);
     const n = cartasDe(d).reduce((s, c) => s + Number(c.qtd), 0);
     const s = slugTipo(d.tipo_pokemon);
+    const st = statusDeck(d);
     return `<li class="deck-card" data-tipo="${esc(s)}">
       <span class="pos cm-ic" aria-hidden="true">${TIPOS_COM_ICONE.includes(s) ? `<img src="assets/img/tipos/${s}.png" alt="" width="28" height="28">` : inicial(d.nome)}</span>
       <span class="quem"><span class="quem-nome"><b>${esc(d.nome)}</b></span>
+        <span class="cm-status"><span class="pill ${st.reservado ? "reservado" : "abertas"}">${esc(st.texto)}</span></span>
         <small>${[d.tipo_pokemon, autor ? `por ${autor.apelido}` : "", `${n} ${n === 1 ? "carta" : "cartas"}`].filter(Boolean).map(esc).join(" · ")}</small></span>
       <span class="acoes"><button type="button" class="btn btn-ouro btn-sm" data-comunitario="${esc(d.id)}">Ver lista</button></span>
     </li>`;
@@ -489,12 +491,13 @@ function htmlDeckComunitario(id) {
   const d = deckComunitarioPorId(id);
   if (!d) return vazio("Deck não encontrado.", "");
   const autor = jogadorPorId(d.autor);
+  const st = statusDeck(d);
   const resumo = String(d.resumo || "").trim();
   const paragrafos = resumo.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
   return `<div><span class="eyebrow">Deck comunitário</span><h2 id="modal-titulo">${esc(d.nome)}</h2>
       ${autor || DATA_ISO.test(d.atualizado_em || "") ? `<p class="lead">${[autor ? `Por <a href="${linkPerfil(autor.id)}">${esc(autor.apelido)}</a>` : "",
         DATA_ISO.test(d.atualizado_em || "") ? `Atualizado em ${dataBR(d.atualizado_em)}` : ""].filter(Boolean).join(" · ")}</p>` : ""}
-      ${d.tipo_pokemon ? `<p class="tipo-linha">${htmlTipo(d.tipo_pokemon, { comTexto: true })}</p>` : ""}</div>
+      <p class="tipo-linha">${d.tipo_pokemon ? htmlTipo(d.tipo_pokemon, { comTexto: true }) : ""}<span class="pill ${st.reservado ? "reservado" : "abertas"}">${esc(st.texto)}</span></p></div>
     ${htmlCartas(cartasDe(d))}
     ${paragrafos.length ? `<section class="deck-resumo" aria-labelledby="resumo-titulo"><h3 id="resumo-titulo">Como jogar</h3>
       ${paragrafos.map(p => `<p>${esc(p)}</p>`).join("")}</section>` : ""}`;
