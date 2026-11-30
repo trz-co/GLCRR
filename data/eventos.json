@@ -58,5 +58,17 @@
     "status": "Encerrado",
     "inscricao_url": "",
     "descricao": ""
+  },
+  {
+    "id": "2026-12-05-6-torneio-pokemon-tcg-glc-2026",
+    "nome": "6º Torneio Pokémon TCG GLC - 2026",
+    "data": "2026-12-05",
+    "horario": "15:00",
+    "local": "Loot Arena",
+    "vagas": "",
+    "tipo": "Amistoso",
+    "status": "",
+    "inscricao_url": "",
+    "descricao": "Último torneio da temporada teste de 2026."
   }
 ]
