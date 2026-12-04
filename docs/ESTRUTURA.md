@@ -102,7 +102,7 @@ Os dados de teste foram removidos em 19/10/2026. Registros de teste novos levam 
 ## Arquivos
 
 ```
-index.html                 estrutura fixa: cabeçalho, palco das seções, rodapé; CSP
+index.html                 estrutura fixa: cabeçalho, palco das seções, rodapé (aviso de não afiliação e crédito "Desenvolvido por", com link fixo); CSP
 assets/
   css/style.css            estilos, cores do logo em variáveis, modo claro e escuro
   js/data.js               carrega data/*.json e utilitários (datas, status, escape, validação de links e caminhos de imagem)
