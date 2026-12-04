@@ -2382,5 +2382,614 @@
       }
     ],
     "atualizado_em": "2026-11-29"
+  },
+  {
+    "id": "zap-zap-dos-dragoes",
+    "nome": "Zap Zap dos Dragões",
+    "tipo_pokemon": "Dragão",
+    "autor": "saymon",
+    "resumo": "Uma tipagem associada a poder, força, fortuna e, claro, muita fofura! Estamos falando do Zap Zap dos Dragões, também conhecido em inglês como Dragon Call. O objetivo desse deck é colocar o máximo de Pokémon Dragão em campo o mais rápido possível. Para isso, contamos com diversas cartas de busca que facilitam a montagem do campo e ajudam a encontrar as peças necessárias para cada situação.\n\nA grande estrela do Zap é Gabite, com sua habilidade Chamado do Dragão, que permite buscar qualquer Pokémon do tipo Dragão no baralho e colocá-lo na mão. Isso facilita muito a construção do campo e dá acesso praticamente direto ao Pokémon de que você precisa. Além disso, sua evolução, Garchomp, possui a habilidade Destreza Sônica, que, ao evoluir de Gabite, impede que ele sofra danos ou efeitos de ataques até o final do próximo turno do oponente.\n\nO deck também conta com toda a força, suporte e fofura de Dragonite! Sua habilidade permite que seus Pokémon fiquem sem custo de recuo, dando muito mais liberdade para movimentar suas peças durante a partida. E não pense que ele está aqui apenas para dar suporte, pois também é um excelente atacante!\n\nOutro Pokémon que merece destaque é Haxorus. Ele possui um ataque que, com apenas uma Energia Lutadora, pode nocautear o Pokémon Ativo do oponente caso ele tenha uma Energia Especial ligada. E, se isso não for suficiente, ainda pode causar impressionantes 230 de dano com apenas duas Energias, ao custo de descartar as três cartas do topo do seu próprio baralho. É muito poder concentrado em um único Pokémon!\n\nMUITO CUIDADO! Os ataques de Garchomp, Dragonite e Haxorus fazem você descartar cartas do topo do próprio baralho. Por isso, fique sempre de olho na quantidade de cartas restantes e escolha com sabedoria o momento de utilizar cada ataque. Afinal, não adianta ter um campo cheio de dragões e acabar ficando sem cartas para comprar!",
+    "cartas": [
+      {
+        "qtd": 1,
+        "nome": "Dratini",
+        "colecao": "SIT",
+        "numero": "129",
+        "categoria": "Pokémon",
+        "id": "swsh12-129",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh12/129/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Dragonair",
+        "colecao": "ASC",
+        "numero": "151",
+        "categoria": "Pokémon",
+        "id": "me02.5-151",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/151/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Dratini"
+      },
+      {
+        "qtd": 1,
+        "nome": "Dragonite",
+        "colecao": "MEW",
+        "numero": "149",
+        "categoria": "Pokémon",
+        "id": "sv03.5-149",
+        "img": "https://assets.tcgdex.net/en/sv/sv03.5/149/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Dragonair"
+      },
+      {
+        "qtd": 1,
+        "nome": "Axew",
+        "colecao": "SFA",
+        "numero": "44",
+        "categoria": "Pokémon",
+        "id": "sv06.5-044",
+        "img": "https://assets.tcgdex.net/en/sv/sv06.5/044/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Fraxure",
+        "colecao": "SFA",
+        "numero": "77",
+        "categoria": "Pokémon",
+        "id": "sv06.5-077",
+        "img": "https://assets.tcgdex.net/en/sv/sv06.5/077/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Axew"
+      },
+      {
+        "qtd": 1,
+        "nome": "Haxorus",
+        "colecao": "SFA",
+        "numero": "46",
+        "categoria": "Pokémon",
+        "id": "sv06.5-046",
+        "img": "https://assets.tcgdex.net/en/sv/sv06.5/046/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Fraxure"
+      },
+      {
+        "qtd": 1,
+        "nome": "Gible",
+        "colecao": "BRS",
+        "numero": "107",
+        "categoria": "Pokémon",
+        "id": "swsh9-107",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh9/107/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Gabite",
+        "colecao": "DRX",
+        "numero": "89",
+        "categoria": "Pokémon",
+        "id": "bw6-89",
+        "img": "https://assets.tcgdex.net/en/bw/bw6/89/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Stage1",
+        "evolui_de": "Gible"
+      },
+      {
+        "qtd": 1,
+        "nome": "Garchomp",
+        "colecao": "BRS",
+        "numero": "109",
+        "categoria": "Pokémon",
+        "id": "swsh9-109",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh9/109/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Stage2",
+        "evolui_de": "Gabite"
+      },
+      {
+        "qtd": 1,
+        "nome": "Raging Bolt",
+        "colecao": "SCR",
+        "numero": "111",
+        "categoria": "Pokémon",
+        "id": "sv07-111",
+        "img": "https://assets.tcgdex.net/en/sv/sv07/111/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Drampa",
+        "colecao": "EVS",
+        "numero": "119",
+        "categoria": "Pokémon",
+        "id": "swsh7-119",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh7/119/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Kyurem",
+        "colecao": "SFA",
+        "numero": "47",
+        "categoria": "Pokémon",
+        "id": "sv06.5-047",
+        "img": "https://assets.tcgdex.net/en/sv/sv06.5/047/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Tatsugiri",
+        "colecao": "SVP",
+        "numero": "118",
+        "categoria": "Pokémon",
+        "id": "svp-118",
+        "img": "https://assets.tcgdex.net/en/sv/svp/118/low.webp",
+        "tipos": [
+          "Dragon"
+        ],
+        "estagio": "Basic"
+      },
+      {
+        "qtd": 1,
+        "nome": "Pal Pad",
+        "colecao": "UPR",
+        "numero": "132",
+        "categoria": "Treinador",
+        "id": "sm5-132",
+        "img": "https://assets.tcgdex.net/en/sm/sm5/132/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Level Ball",
+        "colecao": "BST",
+        "numero": "129",
+        "categoria": "Treinador",
+        "id": "swsh5-129",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh5/129/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Trainers' Mail",
+        "colecao": "ROS",
+        "numero": "92",
+        "categoria": "Treinador",
+        "id": "xy6-92",
+        "img": "https://assets.tcgdex.net/en/xy/xy6/92/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "VS Seeker",
+        "colecao": "PHF",
+        "numero": "109",
+        "categoria": "Treinador",
+        "id": "xy4-109",
+        "img": "https://assets.tcgdex.net/en/xy/xy4/109/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Night Stretcher",
+        "colecao": "ASC",
+        "numero": "196",
+        "categoria": "Treinador",
+        "id": "me02.5-196",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/196/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Field Blower",
+        "colecao": "GRI",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "sm2-125",
+        "img": "https://assets.tcgdex.net/en/sm/sm2/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Mysterious Treasure",
+        "colecao": "FLI",
+        "numero": "113",
+        "categoria": "Treinador",
+        "id": "sm6-113",
+        "img": "https://assets.tcgdex.net/en/sm/sm6/113/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Rare Candy",
+        "colecao": "MEG",
+        "numero": "125",
+        "categoria": "Treinador",
+        "id": "me01-125",
+        "img": "https://assets.tcgdex.net/en/me/me01/125/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Ordinary Rod",
+        "colecao": "SSH",
+        "numero": "171",
+        "categoria": "Treinador",
+        "id": "swsh1-171",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/171/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Nest Ball",
+        "colecao": "PAF",
+        "numero": "84",
+        "categoria": "Treinador",
+        "id": "sv04.5-084",
+        "img": "https://assets.tcgdex.net/en/sv/sv04.5/084/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Poké Pad",
+        "colecao": "POR",
+        "numero": "81",
+        "categoria": "Treinador",
+        "id": "me03-081",
+        "img": "https://assets.tcgdex.net/en/me/me03/081/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Special Charge",
+        "colecao": "STS",
+        "numero": "105",
+        "categoria": "Treinador",
+        "id": "xy11-105",
+        "img": "https://assets.tcgdex.net/en/xy/xy11/105/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Professor's Letter",
+        "colecao": "BKT",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "xy8-146",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/146/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Evolution Incense",
+        "colecao": "SSH",
+        "numero": "163",
+        "categoria": "Treinador",
+        "id": "swsh1-163",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh1/163/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Buddy-Buddy Poffin",
+        "colecao": "ASC",
+        "numero": "184",
+        "categoria": "Treinador",
+        "id": "me02.5-184",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/184/low.webp",
+        "subtipo": "Item"
+      },
+      {
+        "qtd": 1,
+        "nome": "Technical Machine: Turbo Energize",
+        "colecao": "PAR",
+        "numero": "179",
+        "categoria": "Treinador",
+        "id": "sv04-179",
+        "img": "https://assets.tcgdex.net/en/sv/sv04/179/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Pot Helmet",
+        "colecao": "BRS",
+        "numero": "146",
+        "categoria": "Treinador",
+        "id": "swsh9-146",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh9/146/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Muscle Band",
+        "colecao": "XY",
+        "numero": "121",
+        "categoria": "Treinador",
+        "id": "xy1-121",
+        "img": "https://assets.tcgdex.net/en/xy/xy1/121/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Wishful Baton",
+        "colecao": "BUS",
+        "numero": "128",
+        "categoria": "Treinador",
+        "id": "sm3-128",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/128/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Float Stone",
+        "colecao": "BKT",
+        "numero": "137",
+        "categoria": "Treinador",
+        "id": "xy8-137",
+        "img": "https://assets.tcgdex.net/en/xy/xy8/137/low.webp",
+        "subtipo": "Ferramenta"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lost City",
+        "colecao": "LOR",
+        "numero": "161",
+        "categoria": "Treinador",
+        "id": "swsh11-161",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh11/161/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Stormy Mountains",
+        "colecao": "EVS",
+        "numero": "161",
+        "categoria": "Treinador",
+        "id": "swsh7-161",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh7/161/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Silent Lab",
+        "colecao": "PRC",
+        "numero": "140",
+        "categoria": "Treinador",
+        "id": "xy5-140",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/140/low.webp",
+        "subtipo": "Estádio"
+      },
+      {
+        "qtd": 1,
+        "nome": "Arven",
+        "colecao": "OBF",
+        "numero": "186",
+        "categoria": "Treinador",
+        "id": "sv03-186",
+        "img": "https://assets.tcgdex.net/en/sv/sv03/186/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Hex Maniac",
+        "colecao": "AOR",
+        "numero": "75",
+        "categoria": "Treinador",
+        "id": "xy7-75",
+        "img": "https://assets.tcgdex.net/en/xy/xy7/75/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lillie's Determination",
+        "colecao": "ASC",
+        "numero": "192",
+        "categoria": "Treinador",
+        "id": "me02.5-192",
+        "img": "https://assets.tcgdex.net/en/me/me02.5/192/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "N",
+        "colecao": "FCO",
+        "numero": "105",
+        "categoria": "Treinador",
+        "id": "xy10-105",
+        "img": "https://assets.tcgdex.net/en/xy/xy10/105/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Teammates",
+        "colecao": "PRC",
+        "numero": "141",
+        "categoria": "Treinador",
+        "id": "xy5-141",
+        "img": "https://assets.tcgdex.net/en/xy/xy5/141/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Lance",
+        "colecao": "SIT",
+        "numero": "159",
+        "categoria": "Treinador",
+        "id": "swsh12-159",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh12/159/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Klara",
+        "colecao": "CRE",
+        "numero": "145",
+        "categoria": "Treinador",
+        "id": "swsh6-145",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh6/145/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma & Hala",
+        "colecao": "CEC",
+        "numero": "193",
+        "categoria": "Treinador",
+        "id": "sm12-193",
+        "img": "https://assets.tcgdex.net/en/sm/sm12/193/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Guzma",
+        "colecao": "BUS",
+        "numero": "115",
+        "categoria": "Treinador",
+        "id": "sm3-115",
+        "img": "https://assets.tcgdex.net/en/sm/sm3/115/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Iono",
+        "colecao": "PAF",
+        "numero": "80",
+        "categoria": "Treinador",
+        "id": "sv04.5-080",
+        "img": "https://assets.tcgdex.net/en/sv/sv04.5/080/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Colress's Tenacity",
+        "colecao": "SFA",
+        "numero": "57",
+        "categoria": "Treinador",
+        "id": "sv06.5-057",
+        "img": "https://assets.tcgdex.net/en/sv/sv06.5/057/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Raihan",
+        "colecao": "EVS",
+        "numero": "152",
+        "categoria": "Treinador",
+        "id": "swsh7-152",
+        "img": "https://assets.tcgdex.net/en/swsh/swsh7/152/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Crispin",
+        "colecao": "PRE",
+        "numero": "105",
+        "categoria": "Treinador",
+        "id": "sv08.5-105",
+        "img": "https://assets.tcgdex.net/en/sv/sv08.5/105/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 1,
+        "nome": "Cynthia",
+        "colecao": "UPR",
+        "numero": "119",
+        "categoria": "Treinador",
+        "id": "sm5-119",
+        "img": "https://assets.tcgdex.net/en/sm/sm5/119/low.webp",
+        "subtipo": "Apoiador"
+      },
+      {
+        "qtd": 2,
+        "nome": "Basic Lightning Energy",
+        "colecao": "MEE",
+        "numero": "12",
+        "categoria": "Energia",
+        "id": "mee-012",
+        "basica": true
+      },
+      {
+        "qtd": 2,
+        "nome": "Basic Water Energy",
+        "colecao": "MEE",
+        "numero": "11",
+        "categoria": "Energia",
+        "id": "mee-011",
+        "basica": true
+      },
+      {
+        "qtd": 3,
+        "nome": "Basic Fighting Energy",
+        "colecao": "MEE",
+        "numero": "14",
+        "categoria": "Energia",
+        "id": "mee-014",
+        "basica": true
+      },
+      {
+        "qtd": 1,
+        "nome": "Basic Metal Energy",
+        "colecao": "MEE",
+        "numero": "16",
+        "categoria": "Energia",
+        "id": "mee-016",
+        "basica": true
+      },
+      {
+        "qtd": 1,
+        "nome": "Rainbow Energy",
+        "colecao": "XY",
+        "numero": "131",
+        "categoria": "Energia",
+        "id": "xy1-131",
+        "img": "https://assets.tcgdex.net/en/xy/xy1/131/low.webp"
+      },
+      {
+        "qtd": 1,
+        "nome": "Double Dragon Energy",
+        "colecao": "ROS",
+        "numero": "97",
+        "categoria": "Energia",
+        "id": "xy6-97",
+        "img": "https://assets.tcgdex.net/en/xy/xy6/97/low.webp"
+      }
+    ],
+    "atualizado_em": "2026-12-04"
   }
 ]
