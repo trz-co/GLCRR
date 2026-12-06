@@ -430,5 +430,90 @@
         "tipo_pokemon": "Escuridão"
       }
     ]
+  },
+  {
+    "evento_id": "2026-12-05-6-torneio-pokemon-tcg-glc-2026",
+    "colocacoes": [
+      {
+        "posicao": 1,
+        "jogador_id": "kaio-macedo",
+        "vitorias": 3,
+        "derrotas": 0,
+        "empates": 1,
+        "tipo_pokemon": "Lutador"
+      },
+      {
+        "posicao": 2,
+        "jogador_id": "miguel-lamounier",
+        "vitorias": 3,
+        "derrotas": 0,
+        "empates": 1,
+        "tipo_pokemon": "Água"
+      },
+      {
+        "posicao": 3,
+        "jogador_id": "davi-lopes",
+        "vitorias": 2,
+        "derrotas": 1,
+        "empates": 1,
+        "tipo_pokemon": "Planta"
+      },
+      {
+        "posicao": 4,
+        "jogador_id": "rosso",
+        "vitorias": 2,
+        "derrotas": 1,
+        "empates": 1,
+        "tipo_pokemon": "Escuridão"
+      },
+      {
+        "posicao": 5,
+        "jogador_id": "saymon",
+        "vitorias": 2,
+        "derrotas": 1,
+        "empates": 1,
+        "tipo_pokemon": "Água"
+      },
+      {
+        "posicao": 6,
+        "jogador_id": "lucas-coelho",
+        "vitorias": 1,
+        "derrotas": 1,
+        "empates": 2,
+        "tipo_pokemon": "Fogo"
+      },
+      {
+        "posicao": 7,
+        "jogador_id": "miguel-rasia",
+        "vitorias": 1,
+        "derrotas": 2,
+        "empates": 1,
+        "tipo_pokemon": "Água"
+      },
+      {
+        "posicao": 8,
+        "jogador_id": "miguel-rocha",
+        "vitorias": 0,
+        "derrotas": 2,
+        "empates": 2,
+        "tipo_pokemon": "Metal"
+      },
+      {
+        "posicao": 9,
+        "jogador_id": "kayque",
+        "vitorias": 0,
+        "derrotas": 3,
+        "empates": 1,
+        "tipo_pokemon": "Planta"
+      },
+      {
+        "posicao": 10,
+        "jogador_id": "luan-brandao",
+        "vitorias": 0,
+        "derrotas": 3,
+        "empates": 1,
+        "tipo_pokemon": "Incolor"
+      }
+    ]
   }
 ]
